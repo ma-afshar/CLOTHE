@@ -1,0 +1,201 @@
+/* Internal storefront and administration pages at the 1440 desktop breakpoint. */
+@media (1280px < width <= 1440px) {
+  /* Catalogue and product details */
+  .category-page { padding: 28px 4.5vw 48px; }
+  .category-page > header { min-height: 144px; padding: 26px 32px; border-radius: 18px; }
+  .category-page > header h1 { font-size: 36px; line-height: 1.5; }
+  .category-page > header > div > span { font-size: 12px; line-height: 1.7; }
+  .category-page .category-view-groups { gap: 14px; margin-top: 20px; }
+  .category-page .category-view-tabs button { min-height: 58px; height: auto; padding-block: 12px; }
+  .category-page .category-view-tabs button span { font-size: 13px; }
+  .category-page .category-shop-layout { grid-template-columns: 224px minmax(0, 1fr); gap: 24px; margin-top: 20px; }
+  .category-page .category-filters { padding: 20px 16px; border-radius: 14px; background: #fffaf5; }
+  .category-page .filter-toggle { min-height: 40px; font-size: 12px; }
+  .category-page .filter-options button { min-height: 32px; }
+  .category-page .category-results-bar { min-height: 40px; gap: 16px; flex-wrap: wrap; }
+  .category-page .category-results-bar > span { font-size: 13px; }
+  .category-page .category-results-bar small { font-size: 11px; line-height: 1.7; }
+  .category-page .category-view-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .category-page .category-view-grid article { min-width: 0; border: 1px solid #e5ddd4; border-radius: 12px; overflow: hidden; background: #fff; }
+  .category-page .category-product-image { aspect-ratio: 1; height: auto; }
+  .category-page .category-product-meta { min-height: 112px; padding: 14px; gap: 12px; flex-wrap: wrap; }
+  .category-page .category-product-meta > div { min-width: 0; flex: 1 1 100%; }
+  .category-page .category-product-meta h3 { font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+  .category-page .category-product-meta p { font-size: 11px; line-height: 1.8; }
+  .category-page .category-product-meta > strong,
+  .category-page .category-product-meta .discounted-product-price { margin-inline-start: auto; font-size: 14px; }
+  .category-page .product-pagination { margin-top: 28px; gap: 8px; }
+  .category-page .product-pagination button { min-width: 38px; min-height: 38px; }
+
+  .product-detail-overlay { padding: 32px; }
+  .product-detail-modal { width: min(1040px, 100%); max-height: calc(100dvh - 64px); border-radius: 18px; }
+  .product-detail-modal .product-detail-content { padding: 44px 36px 32px; min-width: 0; }
+  .product-detail-modal .product-detail-content h2 { font-size: 32px; line-height: 1.5; overflow-wrap: anywhere; }
+  .product-detail-modal .product-detail-description { font-size: 14px; line-height: 1.9; }
+  .product-detail-modal .product-detail-facts :is(dt, dd) { font-size: 12px; line-height: 1.7; }
+  .product-detail-modal .product-detail-actions { margin-top: 24px; gap: 10px; }
+  .product-detail-modal .product-detail-actions button { min-height: 46px; border-radius: 9px; font-size: 12px; }
+
+  /* Cart, wishlist, profile and their empty states */
+  .shop-panel { width: min(540px, 100%); }
+  .shop-panel .shop-panel-header { padding: 28px; }
+  .shop-panel .shop-panel-header h2 { font-size: 26px; line-height: 1.5; }
+  .shop-panel .shop-item-info h3 { font-size: 16px; line-height: 1.6; }
+  .shop-panel .shop-item-info p { font-size: 11px; line-height: 1.8; }
+  .shop-panel .shop-item-info > strong { font-size: 14px; }
+  .shop-panel .shop-summary { padding: 22px 28px; }
+  .shop-panel .shop-summary > button { min-height: 46px; font-size: 13px; border-radius: 9px; }
+  .login-modal.profile-modal { width: min(720px, calc(100vw - 64px)); max-height: calc(100dvh - 64px); overflow-y: auto; }
+  .profile-modal .profile-dashboard { padding: 30px; }
+  .profile-modal .profile-actions { gap: 14px; margin-block: 24px; }
+  .profile-modal .profile-order-list { max-height: 340px; overflow-y: auto; }
+  .profile-modal .profile-section-heading h3 { font-size: 16px; }
+
+  /* Customer authentication */
+  .account-page { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100dvh; }
+  .account-page .account-card { min-height: 100dvh; padding: 76px 56px 44px; }
+  .account-page .account-form-wrap { width: min(100%, 440px); }
+  .account-page .account-form-wrap h2 { font-size: 30px; line-height: 1.5; }
+  .account-page .account-form-wrap > p { font-size: 13px; line-height: 1.8; }
+  .account-page .account-form-wrap form { gap: 16px; }
+  .account-page .account-form-wrap label { font-size: 12px; line-height: 1.7; }
+  .account-page .account-form-wrap input:not([type="checkbox"]) { height: 46px; padding-inline: 14px; font-size: 14px; border-radius: 9px; }
+  .account-page .account-row { gap: 14px; }
+  .account-page .account-submit { min-height: 48px; font-size: 14px; border-radius: 9px; }
+  .account-page .account-back { top: 28px; font-size: 12px; }
+  .account-page .account-story { padding: 44px; }
+  .account-page .account-story > div > span { max-width: 460px; font-size: 14px; line-height: 1.9; }
+
+  /* Checkout and order confirmation */
+  .checkout-page > header { padding-inline: 4.5vw; min-height: 88px; }
+  .checkout-page > form { width: calc(100% - 9vw); max-width: 1280px; margin: 32px auto 0; padding-bottom: 48px; grid-template-columns: minmax(0, 1.45fr) minmax(360px, .85fr); gap: 28px; align-items: start; }
+  .checkout-page .checkout-details,
+  .checkout-page .order-summary { padding: 28px; border-radius: 14px; }
+  .checkout-page .checkout-details { gap: 18px; }
+  .checkout-page .checkout-details h1 { font-size: 27px; line-height: 1.6; }
+  .checkout-page label { font-size: 12px; line-height: 1.7; }
+  .checkout-page input:not([type="checkbox"]) { height: 44px; font-size: 13px; border-radius: 8px; }
+  .checkout-page textarea { min-height: 96px; font-size: 13px; line-height: 1.8; }
+  .checkout-page .order-summary { top: 24px; max-height: calc(100dvh - 48px); overflow-y: auto; }
+  .checkout-page .order-summary h2 { font-size: 23px; line-height: 1.5; }
+  .checkout-page .order-lines { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; }
+  .checkout-page .order-lines article { gap: 12px; padding-block: 16px; }
+  .checkout-page .order-lines article strong { font-size: 13px; line-height: 1.6; }
+  .checkout-page .order-lines article small { font-size: 11px; line-height: 1.7; }
+  .checkout-page .order-summary dl { font-size: 13px; }
+  .checkout-page .account-submit { min-height: 48px; font-size: 14px; }
+  .checkout-success > div { max-width: 660px; padding: 40px; }
+  .checkout-success h1 { font-size: 34px; line-height: 1.6; }
+  .checkout-success > div > p { font-size: 14px; line-height: 1.9; }
+
+  /* Admin shell, shared navigation and overview */
+  .admin-app .admin-header { padding-inline: 32px; }
+  .admin-app .admin-content { padding: 28px 32px 40px; scrollbar-gutter: stable; }
+  .admin-app .admin-content > * { min-width: 0; }
+  .admin-app .admin-nav > button { min-height: 44px; font-size: 13px; }
+  .admin-app .admin-welcome { gap: 20px; align-items: center; }
+  .admin-app .admin-welcome h1,
+  .admin-app .admin-resource-page > header h1 { font-size: 27px; line-height: 1.5; }
+  .admin-app .admin-welcome > div > span,
+  .admin-app .admin-resource-page > header > div > span { font-size: 12px; line-height: 1.8; }
+  .admin-app .admin-metrics { gap: 16px; margin-top: 24px; }
+  .admin-app .admin-metrics article { min-height: 106px; padding: 16px; }
+  .admin-app .admin-metrics article { align-items: flex-start; }
+  .admin-app .admin-metrics article > div { flex: 1; min-width: 0; }
+  .admin-app .admin-metrics h2 { margin-block: 7px; font-size: 21px; line-height: 1.5; overflow-wrap: anywhere; }
+  .admin-app .admin-metrics em { position: static; inset: auto; transform: none; display: block; margin-top: 4px; font-size: 10px; line-height: 1.6; }
+  .admin-app .admin-dashboard-grid,
+  .admin-app .admin-lower-grid { gap: 18px; margin-top: 18px; }
+  .admin-app .admin-card { border-radius: 14px; box-shadow: 0 4px 16px #332a2308; }
+  .admin-app .admin-card-heading { gap: 12px; }
+  .admin-app .admin-card-heading h2 { font-size: 17px; line-height: 1.6; }
+  .admin-app .admin-card-heading p { font-size: 10px; }
+  .admin-app .inventory-card { padding: 24px; }
+  .admin-app .inventory-legend { gap: 16px; flex-wrap: wrap; }
+  .admin-app .inventory-legend > span { font-size: 12px; line-height: 1.7; }
+
+  /* Keep the complete overview visible on laptop-height desktop viewports. */
+  .admin-app .admin-overview-content { padding-block: 16px; }
+  .admin-overview-content .admin-welcome h1 { font-size: 24px; line-height: 1.35; }
+  .admin-overview-content .admin-welcome > div:first-child > span { margin-top: 6px; }
+  .admin-overview-content .admin-metrics { margin-top: 12px; gap: 12px; }
+  .admin-overview-content .admin-metrics article { min-height: 94px; padding: 12px; }
+  .admin-overview-content .admin-metrics h2 { margin-block: 5px; font-size: 18px; line-height: 1.4; }
+  .admin-overview-content .admin-metrics em { margin-top: 2px; }
+  .admin-overview-content .admin-lower-grid { margin-top: 12px; gap: 12px; }
+  .admin-overview-content :is(.admin-orders-card, .admin-products-card) { padding: 16px; }
+  .admin-overview-content .admin-card-heading h2 { font-size: 15px; line-height: 1.5; }
+  .admin-overview-content .admin-card-heading p { margin-bottom: 5px; font-size: 9px; }
+  .admin-overview-content :is(.admin-table-wrap, .admin-product-list) { margin-top: 12px; }
+  .admin-overview-content .admin-orders-card th { height: 34px; padding-inline: 10px; }
+  .admin-overview-content .admin-orders-card td { height: 42px; padding-inline: 10px; }
+  .admin-overview-content .admin-product { padding-block: 6px; }
+  .admin-overview-content .admin-product .product-rank { width: 36px; height: 36px; flex-basis: 36px; }
+  .admin-overview-content .admin-products-link { margin-top: 16px; }
+  .admin-overview-content .admin-insights { margin-top: 12px; }
+  .admin-overview-content .inventory-card { padding: 14px 16px; }
+  .admin-overview-content .inventory-bar { margin-top: 12px; }
+  .admin-overview-content .inventory-legend { margin-top: 12px; }
+  .admin-overview-content .inventory-legend > span { font-size: 11px; line-height: 1.5; }
+
+  /* Orders, products, customers, discounts, categories and accounts */
+  .admin-app .admin-resource-page > header { gap: 18px; flex-wrap: wrap; align-items: center; }
+  .admin-app .admin-resource-page > header > div:last-child { flex-wrap: wrap; gap: 10px; min-width: 0; }
+  .admin-app .admin-product-filters { flex-wrap: wrap; gap: 8px; }
+  .admin-app .admin-resource-table { margin-top: 22px; max-width: 100%; border-radius: 12px; overflow-x: auto; }
+  .admin-app .admin-resource-table table { width: 100%; }
+  .admin-app .admin-resource-table :is(th, td) { padding-block: 14px; line-height: 1.7; vertical-align: middle; }
+  .admin-app .admin-resource-table th { font-size: 11px; }
+  .admin-app .admin-resource-table td { font-size: 12px; }
+  .admin-app .admin-resource-table td > small { font-size: 10px; line-height: 1.7; }
+  .admin-app .admin-resource-table td > strong { font-size: 12px; line-height: 1.7; }
+  .admin-app .admin-resource-table :is(input:not([type="checkbox"]), select) { min-height: 36px; font-size: 12px; }
+  .admin-app .admin-resource-table .resource-status { font-size: 10px; padding: 6px 9px; }
+  .admin-app .admin-resource-table .admin-customer-actions { height: auto; min-height: 64px; }
+  .admin-app .admin-settings-pagination { flex-wrap: wrap; gap: 12px; padding-block: 16px; }
+  .admin-app .admin-empty-state { min-height: 220px; font-size: 13px; }
+  .admin-app .admin-feedback { font-size: 12px; line-height: 1.8; border-radius: 10px; }
+
+  /* Creation/edit forms and the homepage editor */
+  .admin-app .admin-create-form { gap: 16px; }
+  .admin-app .admin-create-form:not(.admin-product-create-modal) { padding: 24px; }
+  body.admin-products-resource .admin-product-create-modal { width: min(760px, calc(100vw - 80px)); max-height: calc(100dvh - 64px); overflow-y: auto; }
+  body.admin-products-resource .admin-product-create-modal .admin-product-modal-grid { gap: 18px 20px; padding: 24px; }
+  .admin-product-create-modal .admin-product-modal-heading { padding: 22px 24px; }
+  .admin-product-create-modal .admin-product-modal-heading h2 { font-size: 21px; line-height: 1.6; }
+  .admin-product-create-modal .admin-product-modal-grid label { font-size: 12px; line-height: 1.7; }
+  .admin-product-create-modal .admin-product-modal-grid :is(input:not([type="checkbox"]), select) { min-height: 44px; font-size: 13px; }
+  .admin-product-create-modal .admin-product-modal-actions { position: sticky; bottom: 0; padding: 16px 24px; background: #fffdfb; border-top: 1px solid #e6ded6; z-index: 3; }
+  body.admin-discounts-resource .admin-discount-create-modal { max-height: calc(100dvh - 64px); overflow-y: auto; }
+  .admin-app .admin-settings-card { padding: 28px; }
+  .admin-app .admin-settings-card h2 { font-size: 21px; line-height: 1.6; }
+  .admin-app .admin-settings-card p { font-size: 12px; line-height: 1.8; }
+  .admin-app .admin-settings-card :is(dt, dd) { font-size: 12px; line-height: 1.7; }
+  .admin-app .admin-password-form { gap: 10px; flex-wrap: wrap; }
+  .admin-app .admin-password-form input { min-height: 42px; font-size: 13px; }
+  .admin-account-edit-modal { max-width: min(620px, calc(100vw - 64px)); max-height: calc(100dvh - 64px); overflow-y: auto; padding: 28px; }
+  .admin-account-edit-modal label { font-size: 12px; line-height: 1.7; }
+  .admin-account-edit-modal input:not([type="checkbox"]) { min-height: 44px; font-size: 13px; }
+  .admin-app .admin-homepage-manager,
+  .admin-app .visual-home-manager { max-width: 100%; }
+  .admin-app .homepage-section-card { padding: 22px; border-radius: 14px; }
+  .admin-app .homepage-fields { gap: 16px; }
+  .admin-app .homepage-fields label { font-size: 12px; line-height: 1.7; }
+  .admin-app .homepage-fields :is(input:not([type="checkbox"]), select) { min-height: 44px; font-size: 13px; }
+  .admin-app .homepage-fields textarea { min-height: 96px; font-size: 13px; line-height: 1.8; }
+  .admin-app .homepage-products-card { padding: 22px; }
+  .visual-editor-panel { max-height: 100dvh; overscroll-behavior: contain; }
+  .visual-editor-fields label { font-size: 12px; line-height: 1.7; }
+  .visual-editor-fields :is(input:not([type="checkbox"]), select) { min-height: 44px; font-size: 13px; }
+  .visual-editor-fields textarea { min-height: 100px; font-size: 13px; line-height: 1.8; }
+  body.admin-editing-announcement .visual-editor-panel { max-height: calc(100dvh - 48px); overflow-y: auto; }
+  body.admin-analytics-view .admin-dashboard-grid { gap: 20px; }
+  body.admin-analytics-view .admin-revenue-periods { gap: 16px; }
+  body.admin-analytics-view .admin-period-date { font-size: 12px; }
+  .admin-login-page { padding: 48px 24px; overflow-y: auto; }
+  .admin-login-page form { width: min(460px, 100%); padding: 36px; gap: 18px; }
+  .admin-login-page label { font-size: 12px; line-height: 1.7; }
+  .admin-login-page input { height: 46px; font-size: 14px; }
+  .admin-login-page form > button { min-height: 46px; font-size: 14px; }
+  .admin-login-page form > a { font-size: 12px; }
+}

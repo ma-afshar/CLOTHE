@@ -1,0 +1,26 @@
+{
+  "name": "server",
+  "version": "1.0.50",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "bun run prisma/seed.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@elysia/cors": "^1.4.2",
+    "@prisma/adapter-pg": "^7.9.1",
+    "@prisma/client": "^7.9.1",
+    "elysia": "latest",
+    "pg": "^8.22.0",
+    "prisma": "^7.9.1"
+  },
+  "devDependencies": {
+    "@prisma/cli-dev": "^0.16.27",
+    "bun-types": "latest",
+    "typescript": "^7.0.2"
+  },
+  "module": "src/index.js"
+}

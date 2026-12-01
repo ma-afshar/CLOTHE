@@ -1,0 +1,62 @@
+/* Keep all columns on screen; allow cell contents to wrap instead of scrolling. */
+@media (max-width: 1280px) {
+  body .admin-app :is(.admin-resource-table, .admin-orders-card) table {
+    table-layout: fixed;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+  body .admin-app :is(.admin-resource-table, .admin-orders-card) :is(th, td) {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none;
+    padding: 12px 8px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    vertical-align: middle;
+  }
+  body .admin-app :is(.admin-resource-table, .admin-orders-card) td :is(strong, small, span, b, a) {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  body .admin-app :is(.admin-resource-table, .admin-orders-card) td :is(button, select, input) {
+    box-sizing: border-box;
+    min-width: 0 !important;
+    max-width: 100%;
+    white-space: normal;
+  }
+  body .admin-app .admin-resource-table :is(.admin-customer-actions, .admin-account-actions) { height: auto; }
+  body .admin-app .admin-order-action-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+}
+
+@media (max-width: 768px) {
+  body .admin-app :is(.admin-resource-table, .admin-orders-card) :is(th, td) { padding: 10px 5px; font-size: 10px; line-height: 1.7; }
+  body .admin-app :is(.admin-resource-table, .admin-orders-card) td :is(strong, small, span, b, a) { font-size: inherit; }
+  body .admin-app .admin-resource-table td :is(button, select) { font-size: 10px; padding-inline: 4px; }
+  body .admin-app .admin-resource-table .resource-status { padding: 5px 3px; }
+}
+
+@media (max-width: 430px) {
+  body .admin-app :is(.admin-resource-table, .admin-orders-card) :is(th, td) { padding: 9px 3px; font-size: 9px; line-height: 1.7; }
+  body .admin-app :is(.admin-resource-table, .admin-orders-card) td > div { flex-wrap: wrap; min-width: 0; gap: 4px; }
+  body .admin-app .admin-resource-table td :is(button, select) { font-size: 9px; }
+  body .admin-app .admin-resource-table td button { margin-inline: 0; }
+  body .admin-app .admin-order-action-buttons { gap: 4px; }
+  body .admin-app .admin-orders-card { padding-inline: 8px; }
+}
+
+@media (max-width: 1280px) {
+ body .admin-app :is(.admin-resource-table,.admin-orders-card) :is(th,td) { padding-inline: 8px !important; }
+ body .admin-app table .order-code { white-space: normal !important; overflow-wrap: anywhere; }
+ body .admin-app .admin-resource-table td :is(.admin-order-products-button,.admin-order-status-custom) { width: 100%; padding: 5px 2px !important; height: auto; min-height: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
+}
+@media (max-width:768px) { body .admin-app :is(.admin-resource-table,.admin-orders-card) :is(th,td) { padding-inline: 4px !important; } }
+@media (max-width:430px) { body .admin-app :is(.admin-resource-table,.admin-orders-card) :is(th,td) { padding-inline: 2px !important; } }
+
+@media (max-width: 768px) {
+ body .admin-app .admin-resource-table td :is(.admin-order-products-button,.admin-order-status-custom) { flex-direction: column; }
+ body .admin-app .admin-resource-table td :is(.admin-order-products-button,.admin-order-status-custom) > span { flex: 0 0 auto; width: 100%; text-align: center; }
+ body .admin-app .admin-resource-table td .admin-order-products-button > b { flex: 0 0 auto; }
+}

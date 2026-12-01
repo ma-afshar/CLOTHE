@@ -1,0 +1,31 @@
+/* Shared card shape, matching the 1440px storefront cards at every width. */
+:root {
+  --site-card-radius: 12px;
+}
+
+.edit-card,
+.best-seller-card,
+.category-view-grid > article,
+.admin-card,
+.admin-settings-card,
+.admin-sidebar-card,
+.admin-metrics > article,
+.insight-card,
+.homepage-section-card,
+.homepage-products-card,
+.homepage-placement-list > li,
+.checkout-details,
+.order-summary,
+.checkout-success > div,
+.profile-actions > button {
+  /* Keep the shared shape above existing breakpoint-specific card styles. */
+  border-radius: var(--site-card-radius) !important;
+}
+
+/* Clip product imagery to the card without changing its layout or dimensions. */
+.edit-card,
+.best-seller-card,
+.category-view-grid > article,
+.homepage-placement-list > li {
+  overflow: hidden;
+}

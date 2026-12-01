@@ -1,0 +1,10 @@
+/* Order identifiers must retain Latin glyphs even inside Persian-number fonts. */
+html body .order-code[data-order-code] {
+  font-family: Arial, Helvetica, sans-serif !important;
+  direction: ltr !important;
+  unicode-bidi: isolate;
+  display: inline-block;
+  white-space: nowrap;
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}

@@ -1,0 +1,133 @@
+/* Storefront desktop refinements; smaller breakpoints retain their own layout. */
+@media (1280px < width <= 1440px) {
+  .announcement-bar .announcement-inner {
+    min-height: 36px;
+    padding-inline: 4.5vw;
+  }
+
+  .announcement-bar .shipping-message { font-size: 11px; line-height: 1.6; }
+  .main-header {
+    height: 76px;
+    background: #fcfaf7;
+    border-bottom: 1px solid #e7dfd6;
+    box-shadow: 0 3px 12px #30282008;
+  }
+  .header-inner { padding-inline: 4.5vw; }
+  .fa-site .header-inner {
+    padding-right: calc(4.5vw - 20px);
+    padding-left: calc(4.5vw + 6.5px);
+  }
+  .fa-site .header-inner > .category-nav { margin-right: 18px; }
+  .category-nav { gap: 26px; font-size: 13px; }
+  .header-actions { gap: 18px; }
+  .header-inner .search-box { height: 40px; background: #f6f2ed; border-color: #e1d8ce; }
+  .header-inner .search-box:not(.is-open) { width: 280px; }
+  .header-inner .search-box:focus-within { background: #fff; border-color: #a88b72; }
+  .header-inner .login-action { min-height: 40px; padding-inline: 15px; }
+
+  .hero { height: clamp(620px, calc(100svh - 112px), 800px); overflow: hidden; }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, #17120f00 38%, #17120f18 65%, #17120f70);
+  }
+  .hero .hero-brand-title { top: 23%; font-size: 12vw; }
+  .hero .hero-content { width: 470px; bottom: 40px; left: 4.5vw; }
+  .fa-site .hero .hero-content { left: auto; right: 4.5vw; }
+  .hero .hero-eyebrow { font-size: 14px; margin-bottom: 12px; line-height: 1.6; }
+  .hero .hero-description { font-size: 14px; line-height: 1.9; color: #fff8ef; text-shadow: 0 2px 8px #17120f66; }
+  .hero .hero-actions { margin-top: 20px; }
+
+  .category-showcase { padding: 40px 4.5vw 32px; }
+  .category-list { gap: 8px; }
+  .category-showcase .category-circle { width: 104px; height: 104px; }
+  .category-showcase .category-name { font-size: 15px; line-height: 1.5; margin-top: 12px; }
+  .category-showcase .category-count { font-size: 11px; line-height: 1.5; }
+  .category-showcase .category-separators i { top: 86px; height: 66px; }
+
+  .weekly-edit { padding: 0 4.5vw 48px; }
+  .weekly-edit .edit-heading { height: auto; min-height: 80px; padding-bottom: 20px; gap: 24px; }
+  .weekly-edit .edit-heading h2,
+  .best-sellers .best-sellers-heading h2 { font-size: 30px; line-height: 1.5; }
+  .weekly-edit .edit-heading > a { min-height: 40px; font-size: 12px; transform: none; }
+  .weekly-edit .edit-grid,
+  .best-sellers .best-sellers-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    gap: 20px;
+  }
+  .weekly-edit .edit-grid > .edit-card,
+  .best-sellers .best-seller-card {
+    grid-area: auto;
+    position: relative;
+    border: 1px solid #e5ded4;
+    border-radius: 12px;
+  }
+  .weekly-edit .edit-image,
+  .best-sellers .best-seller-image { flex: none; width: 100%; aspect-ratio: 1.08; }
+  .weekly-edit .edit-meta,
+  .best-sellers .best-seller-meta {
+    flex: 1;
+    min-height: 130px;
+    padding: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .weekly-edit .edit-meta h3,
+  .best-sellers .best-seller-meta h3 { font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+  .weekly-edit .edit-meta p,
+  .best-sellers .best-seller-meta p {
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.8;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+  .weekly-edit .edit-meta > span,
+  .best-sellers .best-seller-meta > span {
+    align-self: stretch;
+    align-items: flex-end;
+    text-align: left;
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  :is(.weekly-edit, .best-sellers) .home-discounted-price strong { font-size: 14px; }
+  :is(.weekly-edit, .best-sellers) .home-discounted-price del { font-size: 12px; }
+  :is(.weekly-edit, .best-sellers) .product-card-actions { opacity: 1; transform: none; top: 12px; right: 12px; gap: 8px; }
+  :is(.weekly-edit, .best-sellers) .product-card-actions button { width: 38px; height: 38px; box-shadow: 0 3px 10px #261e161a; }
+
+  .signature-banner { height: 410px; }
+  .signature-banner .signature-content { width: 49%; padding-left: 4.5vw; }
+  .fa-site .signature-banner .signature-content { padding-left: 0; padding-right: 4.5vw; }
+  .signature-banner .signature-content h2 { max-width: 520px; font-size: 34px; line-height: 1.5; }
+  .signature-banner .signature-description { max-width: 470px; font-size: 14px; line-height: 1.9; }
+  .signature-banner .signature-button { min-height: 44px; font-size: 13px; }
+  .best-sellers { padding: 44px 4.5vw 40px; }
+  .best-sellers .best-sellers-heading { margin-bottom: 24px; }
+
+  .member-section { height: auto; min-height: 0; padding-top: 24px; background: linear-gradient(#f1f0ea, #fff 60%); }
+  .member-section .member-content { width: 100%; padding: 0 26%; text-align: center; }
+  .member-section .member-content h2 { margin: 0; text-align: center; font-size: 32px; line-height: 1.6; }
+  .member-section .member-content > p { margin-top: 10px; font-size: 14px; line-height: 1.9; text-align: center; }
+  .member-section .member-button { height: 46px; min-width: 160px; margin-top: 18px; padding-inline: 26px; }
+  .member-section .member-button-label { font-size: 13px; }
+  .member-section .member-signature { top: 80px; left: calc(50% - 400px); right: auto; scale: .9; }
+  .member-section > .member-lineup { position: relative; left: auto; bottom: auto; width: min(80%, 1080px); height: auto; margin-top: 24px; transform: translateY(16px); }
+  .member-section.is-visible > .member-lineup { transform: none; }
+  .member-section .member-footer-info { position: relative; inset: auto; width: 100%; height: auto; min-height: 80px; padding: 14px 4.5vw; gap: 22px; grid-template-columns: auto 1fr auto; }
+  .member-section .member-footer-info > span,
+  .member-section .member-footer-info > nav,
+  .member-section .member-footer-info > div { height: auto; }
+  .member-section .member-footer-info > nav { justify-content: center; flex-wrap: wrap; gap: 10px 20px; }
+  .member-section .member-footer-info nav a { font-size: 12px; line-height: 1.6; }
+  .member-section .member-footer-info .footer-social-icon { width: 32px; height: 32px; border: 1px solid #e5ded5; border-radius: 50%; background: #fff; }
+}
