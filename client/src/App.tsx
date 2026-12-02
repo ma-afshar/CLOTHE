@@ -374,8 +374,8 @@ export default function App() {
     return new Intl.NumberFormat(selectedLanguage === "fa" ? "fa-IR" : "en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(dollars);
   };
   const announcementText = localizedSectionTitle(announcementSection) || (selectedLanguage === "fa"
-    ? "ارسال رایگان برای خریدهای بالای ۱۰ میلیون تومان — بازگشت کالا تا ۳۰ روز"
-    : "FREE SHIPPING ON ORDERS OVER 10 MILLION TOMANS — RETURNS WITHIN 30 DAYS");
+    ? "ارسال رایگان برای خریدهای بالای ۲۰ میلیون تومان — بازگشت کالا تا ۳۰ روز"
+    : "FREE SHIPPING ON ORDERS OVER 20 MILLION TOMANS — RETURNS WITHIN 30 DAYS");
   useEffect(() => {
     const message = document.querySelector<HTMLElement>(".shipping-message");
     if (message && message.textContent !== announcementText) message.textContent = announcementText;

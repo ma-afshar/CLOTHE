@@ -135,7 +135,7 @@ async function main() {
   }
 
   const homepageSections = [
-    { key: "announcement", eyebrow: null, title: "FREE SHIPPING ON ORDERS OVER 10 MILLION TOMANS — RETURNS WITHIN 30 DAYS", description: null, ctaLabel: null, ctaUrl: null, position: -1, metadata: { titleFaEncoded: encodeURIComponent("ارسال رایگان برای خریدهای بالای ۱۰ میلیون تومان — بازگشت کالا تا ۳۰ روز") } },
+    { key: "announcement", eyebrow: null, title: "FREE SHIPPING ON ORDERS OVER 20 MILLION TOMANS — RETURNS WITHIN 30 DAYS", description: null, ctaLabel: null, ctaUrl: null, position: -1, metadata: { titleFaEncoded: encodeURIComponent("ارسال رایگان برای خریدهای بالای ۲۰ میلیون تومان — بازگشت کالا تا ۳۰ روز") } },
     { key: "hero", eyebrow: "Best Collection", title: "MADAR STYLE", description: "Explore premium clothing and statement accessories curated for every season, every style, and every occasion.", ctaLabel: "Shop now", ctaUrl: "#weekly-edit", position: 0 },
     { key: "signature", eyebrow: "THE SIGNATURE", title: "Carry Confidence With Every Single Outfit Today", description: "A highly edited capsule built to mix, layer, and repeat all season.", ctaLabel: "Shop the collection", ctaUrl: "#best-sellers", position: 1 },
     { key: "membership", eyebrow: "MEMBERSHIP", title: "Join & Get 10% Off", description: "Sign up now and enjoy exclusive deals, just for members.", ctaLabel: "Become a Member", ctaUrl: "#join", position: 2 },

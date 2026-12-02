@@ -912,7 +912,7 @@ const AdminManagement = ({ section, token, onUnauthorized, language, initialSear
 };
 
 export default function AdminPanel() {
-  const [adminLanguage, setAdminLanguage] = useState<"fa" | "en">(() => localStorage.getItem("madar-admin-language") === "fa" ? "fa" : "en");
+  const [adminLanguage, setAdminLanguage] = useState<"fa" | "en">(() => localStorage.getItem("madar-language") === "fa" ? "fa" : "en");
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
   const [headerProfileOpen, setHeaderProfileOpen] = useState(false);
   const headerProfileRef = useRef<HTMLDivElement>(null);
@@ -1255,6 +1255,7 @@ export default function AdminPanel() {
 
   useEffect(() => {
     localStorage.setItem("madar-admin-language", adminLanguage);
+    localStorage.setItem("madar-language", adminLanguage);
     document.body.classList.toggle("admin-fa", adminLanguage === "fa");
     const cleanup = applySiteLanguage(adminLanguage);
     return () => { cleanup(); document.body.classList.remove("admin-fa"); };

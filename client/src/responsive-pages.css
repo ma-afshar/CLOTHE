@@ -301,3 +301,13 @@
 @media (max-width: 768px) {
   body.fa-site .product-detail-modal { max-height: calc(100dvh - 32px); }
 }
+
+
+/* Persian auth pages: keep the heading proportional to its subtitle */
+.fa-site .account-page .account-form-wrap h2 { font-size: 24px; line-height: 1.6; }
+
+/* Product detail slides: fade only. Scaling the slide made the logo lettering shift its spacing while it settled. */
+.product-detail-slide, .product-detail-slide.active { transform: none; transition: opacity .42s; }
+
+/* Larger logo in the product detail visual (static scale, no animation) */
+.product-detail-visual .brand-mark { transform: scale(1.8); transform-origin: center; }

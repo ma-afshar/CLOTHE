@@ -369,7 +369,7 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     return { error: "Product discount not found." };
   }, { body: t.Object({ isActive: t.Optional(t.Boolean()), percentage: t.Optional(t.Number({ minimum: 1, maximum: 99 })) }) })
   .get("/homepage", async () => {
-    await prisma.homepageSection.upsert({ where: { key: "announcement" }, update: { isActive: true }, create: { key: "announcement", title: "FREE SHIPPING ON ORDERS OVER 10 MILLION TOMANS — RETURNS WITHIN 30 DAYS", metadata: { titleFaEncoded: encodeURIComponent("ارسال رایگان برای خریدهای بالای ۱۰ میلیون تومان — بازگشت کالا تا ۳۰ روز") }, position: -1, isActive: true } });
+    await prisma.homepageSection.upsert({ where: { key: "announcement" }, update: { isActive: true }, create: { key: "announcement", title: "FREE SHIPPING ON ORDERS OVER 20 MILLION TOMANS — RETURNS WITHIN 30 DAYS", metadata: { titleFaEncoded: encodeURIComponent("ارسال رایگان برای خریدهای بالای ۲۰ میلیون تومان — بازگشت کالا تا ۳۰ روز") }, position: -1, isActive: true } });
     return { sections: await prisma.homepageSection.findMany({ orderBy: { position: "asc" } }), placements: await prisma.productPlacement.findMany({ orderBy: [{ section: "asc" }, { position: "asc" }], include: { product: { include: { images: { orderBy: { position: "asc" } } } } } }), products: await prisma.product.findMany({ where: { status: ProductStatus.ACTIVE }, orderBy: { name: "asc" }, include: { images: { orderBy: { position: "asc" } } } }) };
   })
   .put("/homepage/sections/:id", async ({ params, body, set }) => {

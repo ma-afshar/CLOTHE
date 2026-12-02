@@ -49,8 +49,8 @@ export const storeRoutes = new Elysia({ prefix: "/api/store" })
       update: { isActive: true },
       create: {
         key: "announcement",
-        title: "FREE SHIPPING ON ORDERS OVER 10 MILLION TOMANS — RETURNS WITHIN 30 DAYS",
-        metadata: { titleFaEncoded: encodeURIComponent("ارسال رایگان برای خریدهای بالای ۱۰ میلیون تومان — بازگشت کالا تا ۳۰ روز") },
+        title: "FREE SHIPPING ON ORDERS OVER 20 MILLION TOMANS — RETURNS WITHIN 30 DAYS",
+        metadata: { titleFaEncoded: encodeURIComponent("ارسال رایگان برای خریدهای بالای ۲۰ میلیون تومان — بازگشت کالا تا ۳۰ روز") },
         position: -1,
         isActive: true,
       },
