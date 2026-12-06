@@ -1,4 +1,4 @@
-# CLOTHÉ
+# CLOTHE
 
 An online clothing store with a customer storefront and an admin panel.
 
