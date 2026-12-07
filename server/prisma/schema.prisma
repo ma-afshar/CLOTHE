@@ -72,6 +72,8 @@ model User {
   passwordHash String?
   firstName    String
   lastName     String
+  firstNameFa  String?
+  lastNameFa   String?
   phone        String?
   avatarUrl    String?
   role         UserRole       @default(CUSTOMER)

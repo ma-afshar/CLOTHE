@@ -3,7 +3,7 @@ import { authenticatedUser, bearerToken, tokenHash } from "../auth";
 import { prisma } from "../db/prisma";
 import { UserRole } from "../generated/prisma/enums";
 
-const publicUser = (user: { id: string; email: string; firstName: string; lastName: string; role: string; avatarUrl: string | null }) => ({ id: user.id, email: user.email, firstName: user.firstName, lastName: user.lastName, role: user.role, avatarUrl: user.avatarUrl });
+const publicUser = (user: { id: string; email: string; firstName: string; lastName: string; firstNameFa?: string | null; lastNameFa?: string | null; role: string; avatarUrl: string | null }) => ({ id: user.id, email: user.email, firstName: user.firstName, lastName: user.lastName, firstNameFa: user.firstNameFa ?? null, lastNameFa: user.lastNameFa ?? null, role: user.role, avatarUrl: user.avatarUrl });
 
 export const authRoutes = new Elysia({ prefix: "/api/auth" })
   .post("/register", async ({ body, set }) => {

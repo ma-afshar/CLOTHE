@@ -546,11 +546,11 @@ body.admin-fa .admin-app .admin-welcome-actions > button {
 
 .admin-goal-editor label > span { display: block; margin-bottom: 7px; color: #74675e; font-size: 9px; font-weight: 600; }
 .admin-goal-editor label > div { position: relative; }
-.admin-goal-editor input { box-sizing: border-box; width: 100%; height: 42px; padding: 0 12px; padding-inline-end: 58px; border: 1px solid #ddd2c9; border-radius: 8px; background: #fff; color: #443a33; font-size: 11px; line-height: normal; outline: 0; }
+.admin-goal-editor input { box-sizing: border-box; width: 100%; height: 42px; padding: 0 12px; padding-inline-start: 40px; padding-inline-end: 58px; border: 1px solid #ddd2c9; border-radius: 8px; background: #fff; color: #443a33; font-size: 11px; line-height: normal; outline: 0; }
 .admin-goal-editor input[type="number"] { appearance: textfield; direction: ltr; }
 .admin-goal-editor input[type="number"]::-webkit-inner-spin-button,
 .admin-goal-editor input[type="number"]::-webkit-outer-spin-button { margin: 0; appearance: none; }
-body.admin-fa .admin-goal-editor input { padding-right: 36px; padding-left: 62px; text-align: right; }
+body.admin-fa .admin-goal-editor input { padding-right: 40px; padding-left: 58px; text-align: right; }
 .admin-goal-steppers { position: absolute; inset-inline-start: 5px; top: 50%; display: grid; gap: 1px; transform: translateY(-50%); }
 .admin-goal-steppers button { width: 24px; min-width: 24px; height: 15px; min-height: 15px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 4px; background: #f2ece7; color: #75665b; font: 600 12px/1 Arial,sans-serif; }
 .admin-goal-steppers button:hover { background: #e8ddd4; color: #4e4037; }
@@ -680,38 +680,6 @@ body.admin-analytics-view .goal-copy strong {
   white-space: nowrap;
 }
 
-body.admin-fa.admin-analytics-view .goal-copy {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  max-width: 335px;
-  margin-top: 30px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  font-size: 0;
-  line-height: 1.5;
-}
-
-body.admin-fa.admin-analytics-view .goal-copy::before {
-  content: "هدف";
-  margin-inline-end: 0;
-  color: #776b62;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-body.admin-fa.admin-analytics-view .goal-copy strong:first-of-type {
-  color: #3f3027;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-body.admin-fa.admin-analytics-view .goal-copy strong:nth-of-type(2) {
-  display: none;
-}
 body.admin-analytics-view .goal-footer {
   margin-top: 34px;
   margin-inline: 25px;
@@ -1330,7 +1298,8 @@ body.admin-products-resource .admin-resource-table tbody td:last-child > button:
 .admin-products-resource .admin-resource-page > header > div:last-child,
 .admin-discounts-resource .admin-resource-page > header > div:last-child {
   position: relative;
-  z-index: 50;
+  /* Above the table (so filter dropdowns float over it) but below the admin header (z-index 10), so the profile/language menus are never covered. */
+  z-index: 9;
 }
 
 .admin-resource-page > header h1 {

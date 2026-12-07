@@ -12,13 +12,12 @@ const app = new Elysia()
   }))
   .get("/", () => ({ name: "Madar Style API", status: "ok" }))
   .get("/health", () => ({ status: "healthy", timestamp: new Date().toISOString() }))
-  .use(authRoutes)
-  .use(storeRoutes)
-  .use(adminRoutes)
   .onError(({ code, error, set }) => {
     console.error(error);
     if (code === "VALIDATION") {
       set.status = 422;
+      const paths = ((error as { all?: Array<{ path?: string }> }).all ?? []).map((issue) => issue.path);
+      if (paths.some((path) => path === "/password" || path === "/newPassword")) return { error: "Password must be between 8 and 200 characters." };
       return { error: "Invalid request data." };
     }
     if (code === "NOT_FOUND") {
@@ -28,6 +27,9 @@ const app = new Elysia()
     set.status = set.status === 200 ? 500 : set.status;
     return { error: "The request could not be completed." };
   })
+  .use(authRoutes)
+  .use(storeRoutes)
+  .use(adminRoutes)
   .listen(3000);
 
 console.log(`Madar Style API is running at http://${app.server?.hostname}:${app.server?.port}`);

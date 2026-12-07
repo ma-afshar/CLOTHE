@@ -1,5 +1,6 @@
 import { prisma } from "../src/db/prisma";
-import { HomepagePlacementSection, OrderStatus, PaymentStatus, ProductStatus, UserRole } from "../src/generated/prisma/enums";
+import { seedOrders } from "./seed-orders";
+import { HomepagePlacementSection, ProductStatus, UserRole } from "../src/generated/prisma/enums";
 
 const categories = ["Men", "Women", "Children", "Clothing", "Bags", "Shoes", "Watches", "Accessories"];
 
@@ -145,79 +146,31 @@ async function main() {
   }
 
   const adminSeeds = [
-    ["afsharnia@gmail.com", "محمد امین", "افشارنیا", "1"],
-    ["rajabi@gmail.com", "بهنام", "رجبی", "2"],
+    ["afsharnia@gmail.com", "Mohammad Amin", "Afsharnia", "1", "محمد امین", "افشارنیا"],
+    ["rajabi@gmail.com", "Behnam", "Rajabi", "2", "بهنام", "رجبی"],
   ] as const;
   const administrators = [];
-  for (const [email, firstName, lastName, password] of adminSeeds) {
+  for (const [email, firstName, lastName, password, firstNameFa, lastNameFa] of adminSeeds) {
     const passwordHash = await Bun.password.hash(password);
     administrators.push(await prisma.user.upsert({
       where: { email_role: { email, role: UserRole.ADMIN } },
-      update: { firstName, lastName, role: UserRole.ADMIN, isActive: true, passwordHash },
-      create: { email, firstName, lastName, role: UserRole.ADMIN, isActive: true, passwordHash },
+      update: { firstName, lastName, firstNameFa, lastNameFa, role: UserRole.ADMIN, isActive: true, passwordHash },
+      create: { email, firstName, lastName, firstNameFa, lastNameFa, role: UserRole.ADMIN, isActive: true, passwordHash },
     }));
   }
   const customers = [];
-  for (const [email, firstName, lastName, password] of adminSeeds) {
+  for (const [email, firstNameEn, lastNameEn, password, firstName, lastName] of adminSeeds) {
     const passwordHash = await Bun.password.hash(password);
     customers.push(await prisma.user.upsert({
       where: { email_role: { email, role: UserRole.CUSTOMER } },
-      update: { firstName, lastName, isActive: true, passwordHash },
-      create: { email, firstName, lastName, role: UserRole.CUSTOMER, isActive: true, passwordHash },
+      update: { firstName: firstNameEn, lastName: lastNameEn, firstNameFa: firstName, lastNameFa: lastName, isActive: true, passwordHash },
+      create: { email, firstName: firstNameEn, lastName: lastNameEn, firstNameFa: firstName, lastNameFa: lastName, role: UserRole.CUSTOMER, isActive: true, passwordHash },
     }));
   }
 
-  const orderSeeds = [
-    ["MD-2014", "signature-tote", 0, 2_000, 0],
-    ["MD-2013", "structured-briefcase", 1, 1_500, 1],
-    ["MD-2012", "ankle-boot", 0, 2_000, 2],
-    ["MD-2011", "petite-gold-watch", 1, 2_500, 3],
-    ["MD-2010", "silk-neck-scarf", 0, 82, 4],
-    ["MD-2009", "classic-oxford-shirt", 1, 2_000, 5],
-    ["MD-2008", "signature-tote", 0, 1_500, 6],
-    ["MD-2007", "silk-neck-scarf", 0, 82, 8],
-    ["MD-2006", "classic-oxford-shirt", 1, 3_000, 12],
-    ["MD-2005", "signature-tote", 0, 2_500, 15],
-    ["MD-2004", "structured-briefcase", 1, 4_000, 17],
-    ["MD-2003", "ankle-boot", 0, 4_500, 22],
-    ["MD-2002", "petite-gold-watch", 1, 3_000, 24],
-    ["MD-2001", "silk-neck-scarf", 0, 82, 27],
-    ["MD-1998", "structured-briefcase", 1, 6_800, 43],
-    ["MD-1997", "signature-tote", 0, 5_200, 37],
-    ["MD-1996", "petite-gold-watch", 1, 4_500, 57],
-    ["MD-1995", "ankle-boot", 0, 7_500, 49],
-    ["MD-1994", "classic-oxford-shirt", 1, 8_000, 72],
-    ["MD-1993", "silk-neck-scarf", 0, 6_000, 64],
-    ["MD-1992", "signature-tote", 1, 9_000, 86],
-    ["MD-1991", "structured-briefcase", 0, 7_000, 78],
-  ] as const;
-  await prisma.order.deleteMany({ where: { number: { in: orderSeeds.map(([number]) => number) } } });
-  for (const [number, slug, customerIndex, total, daysAgo] of orderSeeds) {
-    const item = productMap.get(slug)!;
-    const customer = customers[customerIndex];
-    const placedAt = new Date(); placedAt.setDate(placedAt.getDate() - daysAgo);
-    await prisma.order.create({
-      data: {
-        number,
-        userId: customer.id,
-        status: OrderStatus.DELIVERED,
-        paymentStatus: PaymentStatus.PAID,
-        email: customer.email,
-        subtotal: total,
-        grandTotal: total,
-        placedAt,
-        shippingAddress: { country: "Iran", city: "Tehran", postalCode: "0000000000", line1: "Sample address" },
-        items: { create: { productId: item.productId, variantId: item.variantId, productName: productSeeds.find((product) => product.slug === slug)!.name, variantName: "Default", sku: productSeeds.find((product) => product.slug === slug)!.sku, quantity: 1, unitPrice: total, total } },
-        payments: { create: { provider: "demo", providerRef: `PAY-${number}`, status: PaymentStatus.PAID, amount: total, paidAt: placedAt } },
-      },
-    });
-  }
-
-  const allOrders = await prisma.order.findMany({ orderBy: { placedAt: "desc" }, select: { id: true } });
-  for (const [index, order] of allOrders.entries()) {
-    const customer = customers[index % customers.length];
-    await prisma.order.update({ where: { id: order.id }, data: { userId: customer.id, email: customer.email } });
-  }
+  // Demo orders, payments, stock movements and the daily metrics behind the dashboard / analytics charts are all
+  // generated together (and consistently) by seed-orders.ts. Stock starts from each product's seeded stock.
+  await seedOrders(new Map([...productMap.values()].map((entry) => [entry.variantId, productSeeds.find((seed) => productMap.get(seed.slug)?.variantId === entry.variantId)!.stock])));
 
   await prisma.user.deleteMany({
     where: {
@@ -231,21 +184,6 @@ async function main() {
       email: { notIn: adminSeeds.map(([email]) => email) },
     },
   });
-
-  const now = new Date();
-  const revenueByDay = new Map<number, number>();
-  for (const [, , , total, daysAgo] of orderSeeds) revenueByDay.set(daysAgo, (revenueByDay.get(daysAgo) ?? 0) + total);
-  for (let daysAgo = 89; daysAgo >= 0; daysAgo -= 1) {
-    const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - daysAgo));
-    const orderCount = 24 + ((89 - daysAgo) * 7) % 29;
-    const netRevenue = revenueByDay.get(daysAgo) ?? 0;
-    const grossRevenue = Math.round((netRevenue / 0.92) * 100) / 100;
-    await prisma.dailyMetric.upsert({
-      where: { date },
-      update: { grossRevenue, netRevenue, orderCount, visitorCount: orderCount * 31, customerCount: Math.round(orderCount * 0.68), conversionRate: 3.28 },
-      create: { date, grossRevenue, netRevenue, orderCount, visitorCount: orderCount * 31, customerCount: Math.round(orderCount * 0.68), conversionRate: 3.28 },
-    });
-  }
 
   console.log(`Seed complete: ${categories.length} categories, ${productSeeds.length} products, ${customers.length} customer-administrators.`);
 }

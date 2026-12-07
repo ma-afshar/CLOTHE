@@ -4,8 +4,13 @@ import { authenticatedUser, isAdmin } from "../auth";
 import { rankTopProducts } from "../top-products";
 import { HomepagePlacementSection, InventoryMovementType, OrderStatus, PaymentStatus, ProductStatus, ShipmentStatus, UserRole } from "../generated/prisma/enums";
 
+const MAX_HOMEPAGE_IMAGE_CHARS = 3_500_000;
+const MAX_HERO_IMAGES = 10;
+const isInternalLink = (value: string) => /^(#[A-Za-z0-9_-]*|\/(?!\/)[^\s\\]*)$/.test(value);
+const isSafeImage = (value: string) => /^data:image\/(png|jpe?g|webp|gif|avif);base64,[A-Za-z0-9+/=]+$/.test(value) || /^(https?:\/\/[^\s]+|\/(?!\/)[^\s\\]+)$/.test(value);
+const hasPersianLetters = (value: string) => /[؀-ۿ]/.test(value);
 const money = (value: { toString(): string } | null | undefined) => Number(value?.toString() ?? 0);
-const publicUserSelect = { id: true, email: true, firstName: true, lastName: true, role: true, isActive: true, avatarUrl: true } as const;
+const publicUserSelect = { id: true, email: true, firstName: true, lastName: true, firstNameFa: true, lastNameFa: true, role: true, isActive: true, avatarUrl: true } as const;
 const pagination = (page?: string, limit?: string) => {
   const safePage = Math.max(1, Number(page) || 1);
   const safeLimit = Math.min(100, Math.max(1, Number(limit) || 20));
@@ -30,7 +35,7 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     const passwordHash = await Bun.password.hash(body.newPassword);
     await prisma.user.update({ where: { id: adminUser.id }, data: { passwordHash } });
     return { success: true };
-  }, { body: t.Object({ currentPassword: t.String(), newPassword: t.String() }) })
+  }, { body: t.Object({ currentPassword: t.String(), newPassword: t.String({ minLength: 8, maxLength: 200 }) }) })
   .patch("/account/email", async ({ adminUser, body, set }) => {
     const email = body.email.trim().toLowerCase();
     const duplicate = await prisma.user.findFirst({ where: { email, role: { in: [UserRole.ADMIN, UserRole.STAFF] }, id: { not: adminUser!.id } } });
@@ -65,9 +70,19 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     }
     const firstName = body.firstName.trim().normalize("NFKC");
     const lastName = body.lastName.trim().normalize("NFKC");
-    if (!firstName || !lastName) {
+    const firstNameFa = body.firstNameFa.trim().normalize("NFKC");
+    const lastNameFa = body.lastNameFa.trim().normalize("NFKC");
+    if (!firstName || !lastName || !firstNameFa || !lastNameFa) {
       set.status = 422;
-      return { error: "First name and last name are required." };
+      return { error: "English and Persian first and last names are required." };
+    }
+    if (hasPersianLetters(firstName) || hasPersianLetters(lastName)) {
+      set.status = 422;
+      return { error: "The English name must not contain Persian letters." };
+    }
+    if (!hasPersianLetters(firstNameFa) || !hasPersianLetters(lastNameFa)) {
+      set.status = 422;
+      return { error: "The Persian name must be written in Persian letters." };
     }
     const email = body.email.trim().toLowerCase();
     if (await prisma.user.findFirst({ where: { email, role: { in: [UserRole.ADMIN, UserRole.STAFF] } } })) {
@@ -76,12 +91,12 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     }
     const passwordHash = await Bun.password.hash(body.password);
     const user = await prisma.user.create({
-      data: { email, firstName, lastName, passwordHash, role: UserRole.ADMIN, isActive: true },
+      data: { email, firstName, lastName, firstNameFa, lastNameFa, passwordHash, role: UserRole.ADMIN, isActive: true },
       select: publicUserSelect,
     });
     set.status = 201;
     return { user };
-  }, { body: t.Object({ firstName: t.String(), lastName: t.String(), email: t.String({ format: "email", maxLength: 254 }), password: t.String() }) })
+  }, { body: t.Object({ firstName: t.String({ maxLength: 60 }), lastName: t.String({ maxLength: 60 }), firstNameFa: t.String({ maxLength: 60 }), lastNameFa: t.String({ maxLength: 60 }), email: t.String({ format: "email", maxLength: 254 }), password: t.String({ minLength: 8, maxLength: 200 }) }) })
   .patch("/accounts/:id", async ({ adminUser, params, body, set }) => {
     const account = await prisma.user.findFirst({ where: { id: params.id, role: { in: [UserRole.ADMIN, UserRole.STAFF] } } });
     if (!account) { set.status = 404; return { error: "Administrator account not found." }; }
@@ -91,7 +106,11 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     }
     const firstName = body.firstName.trim().normalize("NFKC");
     const lastName = body.lastName.trim().normalize("NFKC");
-    if (!firstName || !lastName) { set.status = 422; return { error: "First name and last name are required." }; }
+    const firstNameFa = body.firstNameFa.trim().normalize("NFKC");
+    const lastNameFa = body.lastNameFa.trim().normalize("NFKC");
+    if (!firstName || !lastName || !firstNameFa || !lastNameFa) { set.status = 422; return { error: "English and Persian first and last names are required." }; }
+    if (hasPersianLetters(firstName) || hasPersianLetters(lastName)) { set.status = 422; return { error: "The English name must not contain Persian letters." }; }
+    if (!hasPersianLetters(firstNameFa) || !hasPersianLetters(lastNameFa)) { set.status = 422; return { error: "The Persian name must be written in Persian letters." }; }
     const email = body.email.trim().toLowerCase();
     if (await prisma.user.findFirst({ where: { email, role: { in: [UserRole.ADMIN, UserRole.STAFF] }, id: { not: account.id } } })) {
       set.status = 409;
@@ -100,11 +119,11 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     const passwordHash = body.password ? await Bun.password.hash(body.password) : undefined;
     const user = await prisma.user.update({
       where: { id: account.id },
-      data: { firstName, lastName, email, ...(passwordHash ? { passwordHash } : {}) },
+      data: { firstName, lastName, firstNameFa, lastNameFa, email, ...(passwordHash ? { passwordHash } : {}) },
       select: publicUserSelect,
     });
     return { user };
-  }, { body: t.Object({ firstName: t.String(), lastName: t.String(), email: t.String({ format: "email", maxLength: 254 }), password: t.Optional(t.String()) }) })
+  }, { body: t.Object({ firstName: t.String({ maxLength: 60 }), lastName: t.String({ maxLength: 60 }), firstNameFa: t.String({ maxLength: 60 }), lastNameFa: t.String({ maxLength: 60 }), email: t.String({ format: "email", maxLength: 254 }), password: t.Optional(t.Union([t.Literal(""), t.String({ minLength: 8, maxLength: 200 })])) }) })
   .delete("/accounts/:id", async ({ adminUser, params, set }) => {
     if (adminUser?.role !== UserRole.ADMIN) {
       set.status = 403;
@@ -149,7 +168,7 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     return {
       metrics: { revenue: money(revenue._sum.grandTotal), orders: orderCount, customers, activeProducts, conversionRate: 85 },
       revenueSeries: metrics.map((item) => ({ date: item.date, revenue: money(item.netRevenue) })),
-      recentOrders: recentOrders.map((order) => ({ id: order.id, number: order.number, customer: order.user ? `${order.user.firstName} ${order.user.lastName}` : order.email, product: order.items[0]?.productName ?? "—", total: money(order.grandTotal), currency: order.currency, status: order.status, paymentStatus: order.paymentStatus, placedAt: order.placedAt })),
+      recentOrders: recentOrders.map((order) => ({ id: order.id, number: order.number, customer: order.user ? `${order.user.firstName} ${order.user.lastName}` : order.email, customerFa: order.user?.firstNameFa && order.user?.lastNameFa ? `${order.user.firstNameFa} ${order.user.lastNameFa}` : null, product: order.items[0]?.productName ?? "—", total: money(order.grandTotal), currency: order.currency, status: order.status, paymentStatus: order.paymentStatus, placedAt: order.placedAt })),
       topProducts,
       inventory: {
         inStock: variants.filter((item) => item.stock > item.lowStockThreshold).length,
@@ -196,7 +215,7 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     const search = query.search?.trim();
     const where = {
       ...(query.status ? { status: query.status } : {}),
-      ...(search ? { OR: [{ number: { contains: search, mode: "insensitive" as const } }, { email: { contains: search, mode: "insensitive" as const } }, { user: { is: { OR: [{ firstName: { contains: search, mode: "insensitive" as const } }, { lastName: { contains: search, mode: "insensitive" as const } }] } } }] } : {}),
+      ...(search ? { OR: [{ number: { contains: search, mode: "insensitive" as const } }, { email: { contains: search, mode: "insensitive" as const } }, { user: { is: { OR: [{ firstName: { contains: search, mode: "insensitive" as const } }, { lastName: { contains: search, mode: "insensitive" as const } }, { firstNameFa: { contains: search, mode: "insensitive" as const } }, { lastNameFa: { contains: search, mode: "insensitive" as const } }] } } }] } : {}),
     };
     const [items, total] = await Promise.all([
       prisma.order.findMany({ where, skip, take: limit, orderBy: { placedAt: "desc" }, include: { user: { select: publicUserSelect }, items: true, payments: true, shipment: true } }),
@@ -295,7 +314,7 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
   })
   .get("/customers", async ({ query }) => {
     const { page, limit, skip } = pagination(query.page, query.limit);
-    const where = { AND: [{ role: UserRole.CUSTOMER }, ...(query.search ? [{ OR: [{ email: { contains: query.search, mode: "insensitive" as const } }, { firstName: { contains: query.search, mode: "insensitive" as const } }, { lastName: { contains: query.search, mode: "insensitive" as const } }] }] : [])] };
+    const where = { AND: [{ role: UserRole.CUSTOMER }, ...(query.search ? [{ OR: [{ email: { contains: query.search, mode: "insensitive" as const } }, { firstName: { contains: query.search, mode: "insensitive" as const } }, { lastName: { contains: query.search, mode: "insensitive" as const } }, { firstNameFa: { contains: query.search, mode: "insensitive" as const } }, { lastNameFa: { contains: query.search, mode: "insensitive" as const } }] }] : [])] };
     const now = new Date();
     const recentlyActiveAt = new Date(now.getTime() - 5 * 60 * 1000);
     const [customers, total] = await Promise.all([prisma.user.findMany({ where, skip, take: limit, orderBy: { createdAt: "desc" }, select: { ...publicUserSelect, createdAt: true, updatedAt: true, _count: { select: { orders: true, reviews: true } }, sessions: { where: { expiresAt: { gt: now }, lastUsedAt: { gte: recentlyActiveAt } }, select: { id: true }, take: 1 } } }), prisma.user.count({ where })]);
@@ -306,12 +325,21 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     const customer = await prisma.user.findFirst({ where: { id: params.id, role: UserRole.CUSTOMER } });
     if (!customer) { set.status = 404; return { error: "Customer not found." }; }
     const email = body.email.trim().toLowerCase();
-    if (await prisma.user.findFirst({ where: { email, id: { not: customer.id } } })) { set.status = 409; return { error: "An account with this email already exists." }; }
-    return prisma.user.update({ where: { id: customer.id }, data: { firstName: body.firstName.trim(), lastName: body.lastName.trim(), email } });
-  }, { body: t.Object({ firstName: t.String({ minLength: 1 }), lastName: t.String({ minLength: 1 }), email: t.String({ format: "email" }) }) })
+    const firstName = body.firstName.trim().normalize("NFKC"); const lastName = body.lastName.trim().normalize("NFKC");
+    const firstNameFa = body.firstNameFa.trim().normalize("NFKC"); const lastNameFa = body.lastNameFa.trim().normalize("NFKC");
+    if (!firstName || !lastName || !firstNameFa || !lastNameFa) { set.status = 422; return { error: "English and Persian first and last names are required." }; }
+    if (hasPersianLetters(firstName) || hasPersianLetters(lastName)) { set.status = 422; return { error: "The English name must not contain Persian letters." }; }
+    if (!hasPersianLetters(firstNameFa) || !hasPersianLetters(lastNameFa)) { set.status = 422; return { error: "The Persian name must be written in Persian letters." }; }
+    // Emails are unique per role (the same address may belong to both a customer and an administrator account).
+    if (await prisma.user.findFirst({ where: { email, role: UserRole.CUSTOMER, id: { not: customer.id } } })) { set.status = 409; return { error: "An account with this email already exists." }; }
+    return prisma.user.update({ where: { id: customer.id }, data: { firstName, lastName, firstNameFa, lastNameFa, email }, select: { ...publicUserSelect, createdAt: true, updatedAt: true } });
+  }, { body: t.Object({ firstName: t.String({ minLength: 1, maxLength: 60 }), lastName: t.String({ minLength: 1, maxLength: 60 }), firstNameFa: t.String({ minLength: 1, maxLength: 60 }), lastNameFa: t.String({ minLength: 1, maxLength: 60 }), email: t.String({ format: "email", maxLength: 254 }) }) })
   .patch("/customers/:id/status", async ({ params, body, set }) => {
     if (!await prisma.user.findFirst({ where: { id: params.id, role: UserRole.CUSTOMER } })) { set.status = 404; return { error: "Customer not found." }; }
-    return prisma.user.update({ where: { id: params.id }, data: { isActive: body.isActive } });
+    const updated = await prisma.user.update({ where: { id: params.id }, data: { isActive: body.isActive }, select: { ...publicUserSelect, createdAt: true, updatedAt: true } });
+    // A deactivated customer is signed out everywhere immediately.
+    if (!body.isActive) await prisma.session.deleteMany({ where: { userId: params.id } });
+    return updated;
   }, { body: t.Object({ isActive: t.Boolean() }) })
   .delete("/customers/:id", async ({ params, set }) => {
     const customer = await prisma.user.findFirst({ where: { id: params.id, role: UserRole.CUSTOMER } });
@@ -345,6 +373,7 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     return productDiscounts;
   }, { query: t.Object({ search: t.Optional(t.String()), audienceCategoryId: t.Optional(t.String()), productCategoryId: t.Optional(t.String()) }) })
   .post("/discounts", async ({ body, set }) => {
+    if (!Number.isInteger(body.percentage)) { set.status = 422; return { error: "Discount percentage must be a whole number." }; }
     const variant = await prisma.productVariant.findFirst({ where: { productId: body.productId, isActive: true }, orderBy: { createdAt: "asc" } });
     if (!variant) { set.status = 404; return { error: "Active product variant not found." }; }
     const originalPrice = variant.compareAtPrice && Number(variant.compareAtPrice) > Number(variant.price) ? Number(variant.compareAtPrice) : Number(variant.price);
@@ -359,6 +388,7 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
       if (!variant) { set.status = 404; return { error: "Discounted product not found." }; }
       if (body.isActive === false) return prisma.productVariant.update({ where: { id: variantId }, data: { compareAtPrice: null } });
       if (body.percentage !== undefined) {
+        if (!Number.isInteger(body.percentage)) { set.status = 422; return { error: "Discount percentage must be a whole number." }; }
         if (!variant.compareAtPrice || Number(variant.compareAtPrice) <= 0) { set.status = 422; return { error: "Original product price is missing." }; }
         const price = Number((Number(variant.compareAtPrice) * (1 - body.percentage / 100)).toFixed(2));
         return prisma.productVariant.update({ where: { id: variantId }, data: { price } });
@@ -379,6 +409,32 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     const synchronizedData = section.key === "hero" && heroImages !== undefined
       ? { ...requestedData, imageUrl: heroImages[0] ?? null }
       : requestedData;
+    const lengthError = (label: string, value: string | null | undefined, max: number, required = false) => {
+      if (value === undefined || value === null) return null;
+      const size = value.trim().length;
+      if (required && size < 1) return `${label} is required.`;
+      return size > max ? `${label} must be at most ${max} characters.` : null;
+    };
+    const titleMax = section.key === "announcement" ? 200 : 100;
+    const textError = [
+      lengthError("Title", requestedData.title, titleMax, true), lengthError("Persian title", titleFa, titleMax, true),
+      lengthError("Eyebrow", requestedData.eyebrow, 100), lengthError("Persian eyebrow", eyebrowFa, 100),
+      lengthError("Description", requestedData.description, 500), lengthError("Persian description", descriptionFa, 500),
+      lengthError("Button label", requestedData.ctaLabel, 60), lengthError("Persian button label", ctaLabelFa, 60),
+    ].find(Boolean);
+    if (textError) { set.status = 422; return { error: textError }; }
+    for (const link of [requestedData.ctaUrl, ctaUrlFa]) {
+      if (link && !isInternalLink(link.trim())) { set.status = 422; return { error: "The button link must be a page on this site (starting with # or /)." }; }
+    }
+    const imageValues = [requestedData.imageUrl, mobileImageUrl, ...(heroImages ?? [])].filter((value): value is string => typeof value === "string" && value.length > 0);
+    if ((heroImages?.length ?? 0) > MAX_HERO_IMAGES) { set.status = 422; return { error: `The hero banner can have at most ${MAX_HERO_IMAGES} images.` }; }
+    if (imageValues.some((value) => value.length > MAX_HOMEPAGE_IMAGE_CHARS)) { set.status = 413; return { error: "Each image must be smaller than 2.5 MB." }; }
+    if (imageValues.some((value) => !isSafeImage(value))) { set.status = 422; return { error: "Images must be PNG, JPEG, WebP, GIF or AVIF files." }; }
+    if (section.key === "announcement") {
+      const invalid = (value: string | undefined) => value !== undefined && (value.trim().length < 1 || value.trim().length > 200);
+      if (invalid(requestedData.title) || invalid(titleFa)) { set.status = 422; return { error: "Announcement text must be between 1 and 200 characters." }; }
+    }
+    if (requestedData.title !== undefined) requestedData.title = requestedData.title.trim();
     const data = section.key === "announcement" ? { ...synchronizedData, isActive: true } : synchronizedData;
     const currentMetadata = section.metadata && typeof section.metadata === "object" && !Array.isArray(section.metadata) ? section.metadata : {};
     const localizedTitle = titleFa?.trim();
@@ -394,9 +450,10 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     });
   }, { body: t.Object({ eyebrow: t.Optional(t.Nullable(t.String())), eyebrowFa: t.Optional(t.String()), title: t.Optional(t.String()), titleFa: t.Optional(t.String()), description: t.Optional(t.Nullable(t.String())), descriptionFa: t.Optional(t.String()), imageUrl: t.Optional(t.Nullable(t.String())), mobileImageUrl: t.Optional(t.Nullable(t.String())), heroImages: t.Optional(t.Array(t.String())), heroTitleVisible: t.Optional(t.Boolean()), ctaLabel: t.Optional(t.Nullable(t.String())), ctaLabelFa: t.Optional(t.String()), ctaUrl: t.Optional(t.Nullable(t.String())), ctaUrlFa: t.Optional(t.String()), position: t.Optional(t.Integer()), isActive: t.Optional(t.Boolean()) }) })
   .post("/homepage/placements", async ({ body, set }) => {
+    if (!await prisma.product.findUnique({ where: { id: body.productId }, select: { id: true } })) { set.status = 404; return { error: "Product not found." }; }
     set.status = 201;
     return prisma.productPlacement.upsert({ where: { productId_section: { productId: body.productId, section: body.section } }, update: { position: body.position, isActive: body.isActive }, create: body });
-  }, { body: t.Object({ productId: t.String(), section: t.Enum(HomepagePlacementSection), position: t.Integer({ minimum: 0 }), isActive: t.Boolean() }) })
+  }, { body: t.Object({ productId: t.String(), section: t.Enum(HomepagePlacementSection), position: t.Integer({ minimum: 0, maximum: 7 }), isActive: t.Boolean() }) })
   .delete("/homepage/placements/:id", async ({ params, set }) => { if (!await prisma.productPlacement.findUnique({ where: { id: params.id } })) { set.status = 404; return { error: "Homepage placement not found." }; } await prisma.productPlacement.delete({ where: { id: params.id } }); set.status = 204; })
   .get("/reviews", () => prisma.review.findMany({ orderBy: { createdAt: "desc" }, include: { user: true, product: true } }))
   .patch("/reviews/:id", async ({ params, body, set }) => {

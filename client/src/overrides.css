@@ -1984,3 +1984,50 @@ body:not(.fa-site) .category-results .product-discount-badge b {
   border-color: #e8cdcb;
   background: #f9eceb;
 }
+
+/* Size filter: readable text, perfectly centered in each box. */
+.category-page .size-filter button,
+body:not(.fa-site) .size-filter button,
+body:not(.fa-site) .shoe-size-filter-options button,
+.fa-site .size-filter button,
+.fa-site .shoe-size-filter-options button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 1;
+  padding: 0;
+}
+
+.category-page .size-filter button > span,
+.fa-site .size-filter button > span,
+.fa-site .shoe-size-filter-options button > span {
+  display: block;
+  line-height: 1;
+  transform: none;
+}
+
+/* Filter option text: 11px for Clothing Type, Brand, Color and Price. */
+.category-page .category-filter-options button,
+.category-page .color-filter button,
+.category-page .price-filter > div,
+.category-page .price-filter strong,
+body:not(.fa-site) .clothing-type-filter-options button,
+body:not(.fa-site) .brand-filter-options button,
+body:not(.fa-site) .color-filter button,
+body:not(.fa-site) .price-filter > div,
+body:not(.fa-site) .price-filter strong,
+.fa-site .clothing-type-filter-options button,
+.fa-site .brand-filter-options button,
+.fa-site .color-filter button,
+.fa-site .price-filter > div,
+.fa-site .price-filter strong {
+  font-size: 11px;
+}
+
+/* Item counts next to Clothing Type and Brand names. */
+.category-page .category-filter-options small,
+body:not(.fa-site) .category-filter-options small,
+.fa-site .category-filter-options small {
+  font-size: 11px;
+}
