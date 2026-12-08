@@ -27,8 +27,10 @@ export type AggregateProduct = {
 export type ProductMinAggregateOutputType = {
   id: string | null
   name: string | null
+  nameFa: string | null
   slug: string | null
   description: string | null
+  descriptionFa: string | null
   brand: string | null
   status: $Enums.ProductStatus | null
   featured: boolean | null
@@ -42,8 +44,10 @@ export type ProductMinAggregateOutputType = {
 export type ProductMaxAggregateOutputType = {
   id: string | null
   name: string | null
+  nameFa: string | null
   slug: string | null
   description: string | null
+  descriptionFa: string | null
   brand: string | null
   status: $Enums.ProductStatus | null
   featured: boolean | null
@@ -57,8 +61,10 @@ export type ProductMaxAggregateOutputType = {
 export type ProductCountAggregateOutputType = {
   id: number
   name: number
+  nameFa: number
   slug: number
   description: number
+  descriptionFa: number
   brand: number
   status: number
   featured: number
@@ -74,8 +80,10 @@ export type ProductCountAggregateOutputType = {
 export type ProductMinAggregateInputType = {
   id?: true
   name?: true
+  nameFa?: true
   slug?: true
   description?: true
+  descriptionFa?: true
   brand?: true
   status?: true
   featured?: true
@@ -89,8 +97,10 @@ export type ProductMinAggregateInputType = {
 export type ProductMaxAggregateInputType = {
   id?: true
   name?: true
+  nameFa?: true
   slug?: true
   description?: true
+  descriptionFa?: true
   brand?: true
   status?: true
   featured?: true
@@ -104,8 +114,10 @@ export type ProductMaxAggregateInputType = {
 export type ProductCountAggregateInputType = {
   id?: true
   name?: true
+  nameFa?: true
   slug?: true
   description?: true
+  descriptionFa?: true
   brand?: true
   status?: true
   featured?: true
@@ -192,8 +204,10 @@ export type ProductGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ProductGroupByOutputType = {
   id: string
   name: string
+  nameFa: string | null
   slug: string
   description: string | null
+  descriptionFa: string | null
   brand: string
   status: $Enums.ProductStatus
   featured: boolean
@@ -228,8 +242,10 @@ export type ProductWhereInput = {
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   id?: Prisma.StringFilter<"Product"> | string
   name?: Prisma.StringFilter<"Product"> | string
+  nameFa?: Prisma.StringNullableFilter<"Product"> | string | null
   slug?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringNullableFilter<"Product"> | string | null
+  descriptionFa?: Prisma.StringNullableFilter<"Product"> | string | null
   brand?: Prisma.StringFilter<"Product"> | string
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   featured?: Prisma.BoolFilter<"Product"> | boolean
@@ -251,8 +267,10 @@ export type ProductWhereInput = {
 export type ProductOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  nameFa?: Prisma.SortOrderInput | Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  descriptionFa?: Prisma.SortOrderInput | Prisma.SortOrder
   brand?: Prisma.SortOrder
   status?: Prisma.SortOrder
   featured?: Prisma.SortOrder
@@ -278,7 +296,9 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ProductWhereInput[]
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   name?: Prisma.StringFilter<"Product"> | string
+  nameFa?: Prisma.StringNullableFilter<"Product"> | string | null
   description?: Prisma.StringNullableFilter<"Product"> | string | null
+  descriptionFa?: Prisma.StringNullableFilter<"Product"> | string | null
   brand?: Prisma.StringFilter<"Product"> | string
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   featured?: Prisma.BoolFilter<"Product"> | boolean
@@ -300,8 +320,10 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
 export type ProductOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  nameFa?: Prisma.SortOrderInput | Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  descriptionFa?: Prisma.SortOrderInput | Prisma.SortOrder
   brand?: Prisma.SortOrder
   status?: Prisma.SortOrder
   featured?: Prisma.SortOrder
@@ -321,8 +343,10 @@ export type ProductScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProductScalarWhereWithAggregatesInput | Prisma.ProductScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Product"> | string
   name?: Prisma.StringWithAggregatesFilter<"Product"> | string
+  nameFa?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   slug?: Prisma.StringWithAggregatesFilter<"Product"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
+  descriptionFa?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   brand?: Prisma.StringWithAggregatesFilter<"Product"> | string
   status?: Prisma.EnumProductStatusWithAggregatesFilter<"Product"> | $Enums.ProductStatus
   featured?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
@@ -336,8 +360,10 @@ export type ProductScalarWhereWithAggregatesInput = {
 export type ProductCreateInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -359,8 +385,10 @@ export type ProductCreateInput = {
 export type ProductUncheckedCreateInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -382,8 +410,10 @@ export type ProductUncheckedCreateInput = {
 export type ProductUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -405,8 +435,10 @@ export type ProductUpdateInput = {
 export type ProductUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -428,8 +460,10 @@ export type ProductUncheckedUpdateInput = {
 export type ProductCreateManyInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -443,8 +477,10 @@ export type ProductCreateManyInput = {
 export type ProductUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -458,8 +494,10 @@ export type ProductUpdateManyMutationInput = {
 export type ProductUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -473,8 +511,10 @@ export type ProductUncheckedUpdateManyInput = {
 export type ProductCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  nameFa?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  descriptionFa?: Prisma.SortOrder
   brand?: Prisma.SortOrder
   status?: Prisma.SortOrder
   featured?: Prisma.SortOrder
@@ -488,8 +528,10 @@ export type ProductCountOrderByAggregateInput = {
 export type ProductMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  nameFa?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  descriptionFa?: Prisma.SortOrder
   brand?: Prisma.SortOrder
   status?: Prisma.SortOrder
   featured?: Prisma.SortOrder
@@ -503,8 +545,10 @@ export type ProductMaxOrderByAggregateInput = {
 export type ProductMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  nameFa?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  descriptionFa?: Prisma.SortOrder
   brand?: Prisma.SortOrder
   status?: Prisma.SortOrder
   featured?: Prisma.SortOrder
@@ -646,8 +690,10 @@ export type ProductUpdateOneRequiredWithoutReviewsNestedInput = {
 export type ProductCreateWithoutPlacementsInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -668,8 +714,10 @@ export type ProductCreateWithoutPlacementsInput = {
 export type ProductUncheckedCreateWithoutPlacementsInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -706,8 +754,10 @@ export type ProductUpdateToOneWithWhereWithoutPlacementsInput = {
 export type ProductUpdateWithoutPlacementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -728,8 +778,10 @@ export type ProductUpdateWithoutPlacementsInput = {
 export type ProductUncheckedUpdateWithoutPlacementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -750,8 +802,10 @@ export type ProductUncheckedUpdateWithoutPlacementsInput = {
 export type ProductCreateWithoutCategoriesInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -772,8 +826,10 @@ export type ProductCreateWithoutCategoriesInput = {
 export type ProductUncheckedCreateWithoutCategoriesInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -810,8 +866,10 @@ export type ProductUpdateToOneWithWhereWithoutCategoriesInput = {
 export type ProductUpdateWithoutCategoriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -832,8 +890,10 @@ export type ProductUpdateWithoutCategoriesInput = {
 export type ProductUncheckedUpdateWithoutCategoriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -854,8 +914,10 @@ export type ProductUncheckedUpdateWithoutCategoriesInput = {
 export type ProductCreateWithoutImagesInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -876,8 +938,10 @@ export type ProductCreateWithoutImagesInput = {
 export type ProductUncheckedCreateWithoutImagesInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -914,8 +978,10 @@ export type ProductUpdateToOneWithWhereWithoutImagesInput = {
 export type ProductUpdateWithoutImagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -936,8 +1002,10 @@ export type ProductUpdateWithoutImagesInput = {
 export type ProductUncheckedUpdateWithoutImagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -958,8 +1026,10 @@ export type ProductUncheckedUpdateWithoutImagesInput = {
 export type ProductCreateWithoutVariantsInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -980,8 +1050,10 @@ export type ProductCreateWithoutVariantsInput = {
 export type ProductUncheckedCreateWithoutVariantsInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -1018,8 +1090,10 @@ export type ProductUpdateToOneWithWhereWithoutVariantsInput = {
 export type ProductUpdateWithoutVariantsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1040,8 +1114,10 @@ export type ProductUpdateWithoutVariantsInput = {
 export type ProductUncheckedUpdateWithoutVariantsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1062,8 +1138,10 @@ export type ProductUncheckedUpdateWithoutVariantsInput = {
 export type ProductCreateWithoutOrderItemsInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -1084,8 +1162,10 @@ export type ProductCreateWithoutOrderItemsInput = {
 export type ProductUncheckedCreateWithoutOrderItemsInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -1122,8 +1202,10 @@ export type ProductUpdateToOneWithWhereWithoutOrderItemsInput = {
 export type ProductUpdateWithoutOrderItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1144,8 +1226,10 @@ export type ProductUpdateWithoutOrderItemsInput = {
 export type ProductUncheckedUpdateWithoutOrderItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1166,8 +1250,10 @@ export type ProductUncheckedUpdateWithoutOrderItemsInput = {
 export type ProductCreateWithoutDiscountsInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -1188,8 +1274,10 @@ export type ProductCreateWithoutDiscountsInput = {
 export type ProductUncheckedCreateWithoutDiscountsInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -1226,8 +1314,10 @@ export type ProductUpdateToOneWithWhereWithoutDiscountsInput = {
 export type ProductUpdateWithoutDiscountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1248,8 +1338,10 @@ export type ProductUpdateWithoutDiscountsInput = {
 export type ProductUncheckedUpdateWithoutDiscountsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1270,8 +1362,10 @@ export type ProductUncheckedUpdateWithoutDiscountsInput = {
 export type ProductCreateWithoutWishlistInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -1292,8 +1386,10 @@ export type ProductCreateWithoutWishlistInput = {
 export type ProductUncheckedCreateWithoutWishlistInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -1330,8 +1426,10 @@ export type ProductUpdateToOneWithWhereWithoutWishlistInput = {
 export type ProductUpdateWithoutWishlistInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1352,8 +1450,10 @@ export type ProductUpdateWithoutWishlistInput = {
 export type ProductUncheckedUpdateWithoutWishlistInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1374,8 +1474,10 @@ export type ProductUncheckedUpdateWithoutWishlistInput = {
 export type ProductCreateWithoutReviewsInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -1396,8 +1498,10 @@ export type ProductCreateWithoutReviewsInput = {
 export type ProductUncheckedCreateWithoutReviewsInput = {
   id?: string
   name: string
+  nameFa?: string | null
   slug: string
   description?: string | null
+  descriptionFa?: string | null
   brand?: string
   status?: $Enums.ProductStatus
   featured?: boolean
@@ -1434,8 +1538,10 @@ export type ProductUpdateToOneWithWhereWithoutReviewsInput = {
 export type ProductUpdateWithoutReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1456,8 +1562,10 @@ export type ProductUpdateWithoutReviewsInput = {
 export type ProductUncheckedUpdateWithoutReviewsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  descriptionFa?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   brand?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1572,8 +1680,10 @@ export type ProductCountOutputTypeCountPlacementsArgs<ExtArgs extends runtime.Ty
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  nameFa?: boolean
   slug?: boolean
   description?: boolean
+  descriptionFa?: boolean
   brand?: boolean
   status?: boolean
   featured?: boolean
@@ -1596,8 +1706,10 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  nameFa?: boolean
   slug?: boolean
   description?: boolean
+  descriptionFa?: boolean
   brand?: boolean
   status?: boolean
   featured?: boolean
@@ -1611,8 +1723,10 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
+  nameFa?: boolean
   slug?: boolean
   description?: boolean
+  descriptionFa?: boolean
   brand?: boolean
   status?: boolean
   featured?: boolean
@@ -1626,8 +1740,10 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type ProductSelectScalar = {
   id?: boolean
   name?: boolean
+  nameFa?: boolean
   slug?: boolean
   description?: boolean
+  descriptionFa?: boolean
   brand?: boolean
   status?: boolean
   featured?: boolean
@@ -1638,7 +1754,7 @@ export type ProductSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "description" | "brand" | "status" | "featured" | "seoTitle" | "seoSummary" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "nameFa" | "slug" | "description" | "descriptionFa" | "brand" | "status" | "featured" | "seoTitle" | "seoSummary" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   variants?: boolean | Prisma.Product$variantsArgs<ExtArgs>
   images?: boolean | Prisma.Product$imagesArgs<ExtArgs>
@@ -1668,8 +1784,10 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
+    nameFa: string | null
     slug: string
     description: string | null
+    descriptionFa: string | null
     brand: string
     status: $Enums.ProductStatus
     featured: boolean
@@ -2111,8 +2229,10 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
 export interface ProductFieldRefs {
   readonly id: Prisma.FieldRef<"Product", 'String'>
   readonly name: Prisma.FieldRef<"Product", 'String'>
+  readonly nameFa: Prisma.FieldRef<"Product", 'String'>
   readonly slug: Prisma.FieldRef<"Product", 'String'>
   readonly description: Prisma.FieldRef<"Product", 'String'>
+  readonly descriptionFa: Prisma.FieldRef<"Product", 'String'>
   readonly brand: Prisma.FieldRef<"Product", 'String'>
   readonly status: Prisma.FieldRef<"Product", 'ProductStatus'>
   readonly featured: Prisma.FieldRef<"Product", 'Boolean'>

@@ -1,6 +1,7 @@
 import { prisma } from "../src/db/prisma";
 import { seedOrders } from "./seed-orders";
 import { HomepagePlacementSection, ProductStatus, UserRole } from "../src/generated/prisma/enums";
+import { productCopy } from "./product-copy";
 
 const categories = ["Men", "Women", "Children", "Clothing", "Bags", "Shoes", "Watches", "Accessories"];
 
@@ -70,13 +71,17 @@ async function main() {
   const productMap = new Map<string, { productId: string; variantId: string; price: number }>();
   for (const seed of productSeeds) {
     const compareAtPrice = "compareAtPrice" in seed ? seed.compareAtPrice : null;
+    const copy = productCopy[seed.name];
+    if (!copy) throw new Error(`Missing bilingual copy for product "${seed.name}" in prisma/product-copy.ts`);
     const product = await prisma.product.upsert({
       where: { slug: seed.slug },
-      update: { name: seed.name, status: ProductStatus.ACTIVE, featured: seed.featured },
+      update: { name: seed.name, nameFa: copy.nameFa, description: copy.description, descriptionFa: copy.descriptionFa, status: ProductStatus.ACTIVE, featured: seed.featured },
       create: {
         name: seed.name,
         slug: seed.slug,
-        description: `Premium ${seed.name.toLowerCase()} from the Madar Style collection.`,
+        nameFa: copy.nameFa,
+        description: copy.description,
+        descriptionFa: copy.descriptionFa,
         status: ProductStatus.ACTIVE,
         featured: seed.featured,
         publishedAt: new Date(),

@@ -149,8 +149,10 @@ model Category {
 model Product {
   id          String             @id @default(cuid())
   name        String
+  nameFa      String?
   slug        String             @unique
   description String?
+  descriptionFa String?
   brand       String             @default("Madar Style")
   status      ProductStatus      @default(DRAFT)
   featured    Boolean            @default(false)

@@ -183,7 +183,7 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     const search = query.search?.trim();
     const searchNames = query.searchNames?.split("|").map((name) => name.trim()).filter(Boolean) ?? [];
     const where = {
-      ...(search || searchNames.length ? { OR: [...(search ? [{ name: { contains: search, mode: "insensitive" as const } }, { brand: { contains: search, mode: "insensitive" as const } }] : []), ...(searchNames.length ? [{ name: { in: searchNames } }] : [])] } : {}),
+      ...(search || searchNames.length ? { OR: [...(search ? [{ name: { contains: search, mode: "insensitive" as const } }, { nameFa: { contains: search, mode: "insensitive" as const } }, { variants: { some: { sku: { contains: search, mode: "insensitive" as const } } } }, { brand: { contains: search, mode: "insensitive" as const } }] : []), ...(searchNames.length ? [{ name: { in: searchNames } }] : [])] } : {}),
       ...(query.categoryId ? { categories: { some: { categoryId: query.categoryId } } } : {}),
       ...(query.audienceCategoryId && query.productCategoryId ? { AND: [
         { categories: { some: { categoryId: query.audienceCategoryId } } },
@@ -197,6 +197,11 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     return { items, pagination: { page, limit, total, pages: Math.ceil(total / limit) } };
   }, { query: t.Object({ page: t.Optional(t.String()), limit: t.Optional(t.String()), search: t.Optional(t.String()), searchNames: t.Optional(t.String()), categoryId: t.Optional(t.String()), audienceCategoryId: t.Optional(t.String()), productCategoryId: t.Optional(t.String()) }) })
   .post("/products", async ({ body, set }) => {
+    if (!body.nameFa?.trim()) { set.status = 422; return { error: "The Persian product name is required." }; }
+    if (hasPersianLetters(body.name)) { set.status = 422; return { error: "The English product name must not contain Persian letters." }; }
+    if (body.descriptionFa?.trim() && !hasPersianLetters(body.descriptionFa)) { set.status = 422; return { error: "The Persian description must be written in Persian letters." }; }
+    if (body.nameFa?.trim() && !hasPersianLetters(body.nameFa)) { set.status = 422; return { error: "The Persian product name must be written in Persian letters." }; }
+    if (body.imageUrl && (body.imageUrl.length > MAX_HOMEPAGE_IMAGE_CHARS || !isSafeImage(body.imageUrl.trim()))) { set.status = 422; return { error: "Product image is invalid or too large." }; }
     if (await prisma.product.findUnique({ where: { slug: body.slug } })) { set.status = 409; return { error: "A product with this slug already exists." }; }
     if (await prisma.productVariant.findUnique({ where: { sku: body.sku } })) { set.status = 409; return { error: "SKU already exists." }; }
     if (body.categoryIds?.length) {
@@ -204,12 +209,12 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
       if (categoryCount !== new Set(body.categoryIds).size) { set.status = 422; return { error: "One or more categories are invalid." }; }
     }
     const product = await prisma.product.create({
-      data: { name: body.name, slug: body.slug, description: body.description, brand: body.brand ?? "Madar Style", status: body.status ?? ProductStatus.DRAFT, featured: body.featured ?? false, publishedAt: body.status === ProductStatus.ACTIVE ? new Date() : null, variants: { create: [{ sku: body.sku, title: body.variantTitle ?? "Default", price: body.price, stock: body.stock ?? 0, color: body.color, size: body.size }] }, images: body.imageUrl ? { create: [{ url: body.imageUrl.trim(), alt: body.name, position: 0 }] } : undefined, categories: body.categoryIds?.length ? { create: body.categoryIds.map((categoryId) => ({ categoryId })) } : undefined },
+      data: { name: body.name, nameFa: body.nameFa?.trim() || null, slug: body.slug, description: body.description, descriptionFa: body.descriptionFa?.trim() || null, brand: body.brand ?? "Madar Style", status: body.status ?? ProductStatus.DRAFT, featured: body.featured ?? false, publishedAt: body.status === ProductStatus.ACTIVE ? new Date() : null, variants: { create: [{ sku: body.sku, title: body.variantTitle ?? "Default", price: body.price, stock: body.stock ?? 0, color: body.color, size: body.size }] }, images: body.imageUrl ? { create: [{ url: body.imageUrl.trim(), alt: body.name, position: 0 }] } : undefined, categories: body.categoryIds?.length ? { create: body.categoryIds.map((categoryId) => ({ categoryId })) } : undefined },
       include: { variants: true, images: true, categories: { include: { category: true } } },
     });
     set.status = 201;
     return product;
-  }, { body: t.Object({ name: t.String({ minLength: 2 }), slug: t.String({ minLength: 2 }), description: t.Optional(t.String()), brand: t.Optional(t.String()), status: t.Optional(t.Enum(ProductStatus)), featured: t.Optional(t.Boolean()), sku: t.String({ minLength: 2 }), variantTitle: t.Optional(t.String()), price: t.Number({ minimum: 0 }), stock: t.Optional(t.Integer({ minimum: 0 })), color: t.Optional(t.String()), size: t.Optional(t.String()), imageUrl: t.Optional(t.String()), categoryIds: t.Optional(t.Array(t.String())) }) })
+  }, { body: t.Object({ name: t.String({ minLength: 2 }), nameFa: t.Optional(t.String()), slug: t.String({ minLength: 2 }), description: t.Optional(t.String()), descriptionFa: t.Optional(t.String()), brand: t.Optional(t.String()), status: t.Optional(t.Enum(ProductStatus)), featured: t.Optional(t.Boolean()), sku: t.String({ minLength: 2 }), variantTitle: t.Optional(t.String()), price: t.Number({ exclusiveMinimum: 0 }), stock: t.Optional(t.Integer({ minimum: 0 })), color: t.Optional(t.String()), size: t.Optional(t.String()), imageUrl: t.Optional(t.String()), categoryIds: t.Optional(t.Array(t.String())) }) })
   .get("/orders", async ({ query }) => {
     const { page, limit, skip } = pagination(query.page, query.limit ?? "10");
     const search = query.search?.trim();
@@ -244,15 +249,16 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     return item;
   })
   .put("/products/:id", async ({ params, body, set }) => {
+    if (body.descriptionFa?.trim() && !hasPersianLetters(body.descriptionFa)) { set.status = 422; return { error: "The Persian description must be written in Persian letters." }; }
+    if (body.nameFa?.trim() && !hasPersianLetters(body.nameFa)) { set.status = 422; return { error: "The Persian product name must be written in Persian letters." }; }
     const existing = await prisma.product.findUnique({ where: { id: params.id } });
     if (!existing) { set.status = 404; return { error: "Product not found." }; }
-    const duplicate = await prisma.product.findFirst({ where: { slug: body.slug, id: { not: params.id } } });
-    if (duplicate) { set.status = 409; return { error: "A product with this slug already exists." }; }
+    if (body.slug !== existing.slug) { set.status = 422; return { error: "The product slug cannot be changed after creation." }; }
     return prisma.$transaction(async (tx) => {
       await tx.productCategory.deleteMany({ where: { productId: params.id } });
-      return tx.product.update({ where: { id: params.id }, data: { name: body.name, slug: body.slug, description: body.description, brand: body.brand, status: body.status, featured: body.featured, publishedAt: body.status === ProductStatus.ACTIVE ? existing.publishedAt ?? new Date() : null, categories: body.categoryIds?.length ? { create: body.categoryIds.map((categoryId) => ({ categoryId })) } : undefined }, include: { variants: true, categories: { include: { category: true } } } });
+      return tx.product.update({ where: { id: params.id }, data: { name: body.name, ...(body.nameFa !== undefined ? { nameFa: body.nameFa.trim() || null } : {}), ...(body.descriptionFa !== undefined ? { descriptionFa: body.descriptionFa.trim() || null } : {}), slug: body.slug, description: body.description, brand: body.brand, status: body.status, featured: body.featured, publishedAt: body.status === ProductStatus.ACTIVE ? existing.publishedAt ?? new Date() : null, categories: body.categoryIds?.length ? { create: body.categoryIds.map((categoryId) => ({ categoryId })) } : undefined }, include: { variants: true, categories: { include: { category: true } } } });
     });
-  }, { body: t.Object({ name: t.String({ minLength: 2 }), slug: t.String({ minLength: 2 }), description: t.Optional(t.String()), brand: t.String({ minLength: 1 }), status: t.Enum(ProductStatus), featured: t.Boolean(), categoryIds: t.Array(t.String()) }) })
+  }, { body: t.Object({ name: t.String({ minLength: 2 }), nameFa: t.Optional(t.String()), slug: t.String({ minLength: 2 }), description: t.Optional(t.String()), descriptionFa: t.Optional(t.String()), brand: t.String({ minLength: 1 }), status: t.Enum(ProductStatus), featured: t.Boolean(), categoryIds: t.Array(t.String()) }) })
   .delete("/products/:id", async ({ params, set }) => {
     const existing = await prisma.product.findUnique({ where: { id: params.id } });
     if (!existing) { set.status = 404; return { error: "Product not found." }; }
@@ -260,11 +266,13 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     return prisma.product.update({ where: { id: params.id }, data: { status: restoring ? ProductStatus.ACTIVE : ProductStatus.ARCHIVED, publishedAt: restoring ? existing.publishedAt ?? new Date() : null } });
   })
   .post("/products/:id/images", async ({ params, body, set }) => {
+    if (body.url.length > MAX_HOMEPAGE_IMAGE_CHARS || !isSafeImage(body.url.trim())) { set.status = 422; return { error: "Product image is invalid or too large." }; }
     if (!await prisma.product.findUnique({ where: { id: params.id } })) { set.status = 404; return { error: "Product not found." }; }
     set.status = 201;
     return prisma.productImage.create({ data: { productId: params.id, url: body.url, alt: body.alt, position: body.position ?? 0 } });
   }, { body: t.Object({ url: t.String({ minLength: 1 }), alt: t.Optional(t.String()), position: t.Optional(t.Integer({ minimum: 0 })) }) })
   .patch("/images/:id", async ({ params, body, set }) => {
+    if (body.url !== undefined && (body.url.length > MAX_HOMEPAGE_IMAGE_CHARS || !isSafeImage(body.url.trim()))) { set.status = 422; return { error: "Product image is invalid or too large." }; }
     if (!await prisma.productImage.findUnique({ where: { id: params.id } })) { set.status = 404; return { error: "Image not found." }; }
     return prisma.productImage.update({ where: { id: params.id }, data: body });
   }, { body: t.Object({ url: t.Optional(t.String({ minLength: 1 })), alt: t.Optional(t.Nullable(t.String())), position: t.Optional(t.Integer({ minimum: 0 })) }) })

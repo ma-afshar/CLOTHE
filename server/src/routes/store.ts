@@ -5,7 +5,7 @@ import { authenticatedUser } from "../auth";
 
 const money = (value: { toString(): string } | null | undefined) => Number(value?.toString() ?? 0);
 const serializeProduct = (product: any) => ({
-  id: product.id, name: product.name, slug: product.slug, description: product.description, brand: product.brand,
+  id: product.id, name: product.name, nameFa: product.nameFa ?? null, slug: product.slug, description: product.description, descriptionFa: product.descriptionFa ?? null, brand: product.brand,
   featured: product.featured, image: product.images?.[0]?.url ?? null, categories: product.categories?.map((item: any) => item.category.name) ?? [],
   variants: product.variants?.filter((variant: any) => variant.isActive).map((variant: any) => ({ id: variant.id, sku: variant.sku, title: variant.title, color: variant.color, size: variant.size, price: money(variant.price), compareAtPrice: variant.compareAtPrice ? money(variant.compareAtPrice) : null, stock: variant.stock })) ?? [],
 });
@@ -69,7 +69,7 @@ export const storeRoutes = new Elysia({ prefix: "/api/store" })
     const categoryNames = [query.audience, query.type].filter(Boolean) as string[];
     const where: any = {
       status: ProductStatus.ACTIVE,
-      ...(query.search ? { OR: [{ name: { contains: query.search, mode: "insensitive" } }, { description: { contains: query.search, mode: "insensitive" } }] } : {}),
+      ...(query.search ? { OR: [{ name: { contains: query.search, mode: "insensitive" } }, { nameFa: { contains: query.search, mode: "insensitive" } }, { description: { contains: query.search, mode: "insensitive" } }] } : {}),
       ...(query.brand ? { brand: { equals: query.brand, mode: "insensitive" } } : {}),
       ...(categoryNames.length ? { AND: categoryNames.map((name) => ({ categories: { some: { category: { name: { equals: name, mode: "insensitive" } } } } })) } : {}),
       ...((query.color || query.size || query.maxPrice) ? { variants: { some: { isActive: true, ...(query.color ? { color: { equals: query.color, mode: "insensitive" } } : {}), ...(query.size ? { size: { equals: query.size, mode: "insensitive" } } : {}), ...(query.maxPrice ? { price: { lte: Number(query.maxPrice) } } : {}) } } } : {}),

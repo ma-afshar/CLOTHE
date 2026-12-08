@@ -20,6 +20,10 @@ const app = new Elysia()
       if (paths.some((path) => path === "/password" || path === "/newPassword")) return { error: "Password must be between 8 and 200 characters." };
       return { error: "Invalid request data." };
     }
+    if ((error as { code?: string }).code === "P2002") {
+      set.status = 409;
+      return { error: "This value already exists." };
+    }
     if (code === "NOT_FOUND") {
       set.status = 404;
       return { error: "Route not found." };
