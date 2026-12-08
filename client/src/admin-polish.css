@@ -3014,3 +3014,108 @@ body:is(.admin-products-resource,.admin-customers-resource,.admin-orders-resourc
     transition-duration: .01ms !important;
   }
 }
+
+/* Product row actions: edit + archive side by side.
+   Calm hover: the button keeps its background, only the icon and border deepen. */
+body.admin-products-resource .admin-resource-table tbody td.admin-product-actions { width: 120px; min-width: 120px; }
+body.admin-products-resource .admin-product-action-buttons { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+body.admin-products-resource .admin-product-action-buttons > button {
+  --icon: #8a7e75;
+  position: relative; width: 34px; min-width: 34px; height: 34px; min-height: 34px; padding: 0; margin: 0; display: block;
+  border: 1px solid #e4dcd4; border-radius: 8px; background: #fff; background-image: none;
+  color: transparent; font-size: 0; cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .12s ease;
+}
+body.admin-products-resource .admin-product-action-buttons > button::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 17px; height: 17px;
+  background-color: var(--icon);
+  -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat;
+  transition: background-color .18s ease;
+}
+body.admin-products-resource .admin-product-action-buttons > button.admin-product-edit {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z'/%3E%3Cpath d='m13.5 6.5 4 4'/%3E%3C/svg%3E");
+}
+body.admin-products-resource .admin-product-action-buttons > button:not(.admin-product-edit) {
+  --glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8'/%3E%3Cpath d='M3 4h18v4H3zM9 13h6'/%3E%3C/svg%3E");
+}
+body.admin-products-resource .admin-product-action-buttons > button:hover,
+body.admin-products-resource .admin-product-action-buttons > button:focus-visible { background: #fff; }
+body.admin-products-resource .admin-product-action-buttons > button.admin-product-edit:hover,
+body.admin-products-resource .admin-product-action-buttons > button.admin-product-edit:focus-visible { --icon: #3f3731; border-color: #a99686; }
+body.admin-products-resource .admin-product-action-buttons > button:not(.admin-product-edit):hover,
+body.admin-products-resource .admin-product-action-buttons > button:not(.admin-product-edit):focus-visible { --icon: #a8472f; border-color: #d9a99c; }
+body.admin-products-resource .admin-product-action-buttons > button:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(156, 122, 92, .16); }
+body.admin-products-resource .admin-product-action-buttons > button:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) { body.admin-products-resource .admin-product-action-buttons > button, body.admin-products-resource .admin-product-action-buttons > button::after { transition: none; } }
+
+/* Compact product edit modal */
+body.admin-products-resource .admin-product-edit-modal { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-modal-heading { padding: 14px 20px; flex: none; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-modal-heading p { margin-top: 3px; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-modal-grid { padding: 14px 20px; gap: 10px 14px; overflow-y: auto; min-height: 0; flex: 1 1 auto; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-modal-grid label { gap: 5px; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-modal-grid input:not([type="checkbox"]) { height: 38px; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-form-dropdown-toggle { min-height: 38px; height: 38px; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-modal-actions { padding: 10px 20px; flex: none; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-modal-actions button { height: 34px; }
+body.admin-products-resource .admin-product-edit-modal .admin-feedback { margin: 0 20px 10px !important; }
+body.admin-products-resource .admin-product-textarea { box-sizing: border-box; width: 100%; min-height: 60px; resize: vertical; padding: 8px 11px; border: 1px solid #ddd5cd; border-radius: 8px; background: #fff; font: inherit; font-size: 11px; line-height: 1.7; outline: 0; }
+body.admin-products-resource .admin-product-textarea:focus { border-color: #9c7a5c; box-shadow: 0 0 0 3px rgba(156,122,92,.1); }
+body.admin-products-resource .admin-product-modal-grid label.admin-product-checkbox { display: flex; align-items: center; gap: 8px; align-self: end; height: 38px; }
+body.admin-products-resource .admin-product-modal-grid label.admin-product-checkbox input { width: 16px; height: 16px; margin: 0; }
+
+/* Product modals: Persian fields always use the Persian font, and field text sizes are consistent */
+body.admin-products-resource .admin-product-modal-grid [lang="fa"] { font-family: "IRANYekanX", Tahoma, Arial, sans-serif !important; }
+body.admin-products-resource .admin-product-modal-grid [lang="fa"]::placeholder { font-family: "IRANYekanX", Tahoma, Arial, sans-serif !important; }
+body.admin-products-resource .admin-product-modal-grid input:not([type="checkbox"]):not([type="file"]),
+body.admin-products-resource .admin-product-modal-grid textarea { font-size: 12px; }
+
+/* Compact "New product" modal (shares the layout of the edit modal) */
+body.admin-products-resource .admin-product-compact-modal { width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-heading { padding: 14px 20px; flex: none; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-heading p { margin-top: 3px; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-grid { padding: 14px 20px; gap: 10px 14px; overflow-y: auto; min-height: 0; flex: 1 1 auto; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-grid label { gap: 5px; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-grid input:not([type="checkbox"]):not([type="file"]) { height: 38px; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-form-dropdown-toggle { min-height: 38px; height: 38px; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-actions { padding: 10px 20px; flex: none; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-actions button { height: 34px; }
+
+/* Primary image picker: sits beside the Persian description as a compact tile */
+body.admin-products-resource .admin-product-compact-modal .admin-product-image-picker.full { grid-column: auto; gap: 5px; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-image-picker > label {
+  min-height: 0; height: 60px; padding: 0 12px; flex-direction: row; gap: 10px; justify-content: center; align-items: center;
+}
+body.admin-products-resource .admin-product-compact-modal .admin-product-image-picker > label.has-image { height: 60px; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-image-picker > label img { max-height: 48px; width: auto; max-width: 70px; object-fit: contain; border-radius: 6px; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-image-picker .admin-product-image-plus { font-size: 18px; line-height: 1; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-textarea { height: 60px; min-height: 60px; resize: none; }
+
+/* Keep labels at the top of their cells so short and tall fields line up in a row */
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-grid { align-items: start; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-grid > label,
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-grid > .admin-product-image-picker { align-self: start; align-content: start; }
+
+/* Edit modal: image picker is a slim full-width row under the slug / featured row */
+body.admin-products-resource .admin-product-edit-modal .admin-product-image-picker.full { grid-column: 1 / -1; gap: 5px; position: relative; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-image-picker > label { min-height: 0; height: 56px; padding: 0 14px; flex-direction: row; gap: 10px; justify-content: center; align-items: center; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-image-picker > label.has-image { height: 72px; justify-content: flex-start; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-image-picker > label img { height: 56px; width: 56px; max-width: none; object-fit: cover; border-radius: 6px; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-image-picker .admin-product-image-plus { font-size: 18px; line-height: 1; }
+body.admin-products-resource .admin-product-edit-modal .admin-product-modal-grid { align-items: start; }
+
+/* Product modals: the brand list opens downward like every other dropdown (it used to open upward from the bottom row) */
+body.admin-products-resource .admin-product-compact-modal .admin-product-form-dropdown.brand-dropdown .admin-product-form-dropdown-menu,
+body.admin-products-resource .admin-product-edit-modal .admin-product-form-dropdown.brand-dropdown .admin-product-form-dropdown-menu {
+  top: calc(100% + 5px); bottom: auto; max-height: 190px;
+}
+/* Let open menus extend past the scrolling body instead of forcing it to scroll */
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-grid { overflow: visible; }
+body.admin-products-resource .admin-product-compact-modal { overflow: visible; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-heading { border-radius: 14px 14px 0 0; }
+body.admin-products-resource .admin-product-compact-modal .admin-product-modal-actions { border-radius: 0 0 14px 14px; }
+@media (max-width: 600px) {
+  body.admin-products-resource .admin-product-compact-modal { overflow-y: auto; }
+  body.admin-products-resource .admin-product-compact-modal .admin-product-modal-grid { overflow: visible; }
+}
+

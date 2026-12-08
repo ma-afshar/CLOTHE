@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { applySiteLanguage, translateEn, translateFa } from "./i18n";
+import { applySiteLanguage, registerProductNameFa, registerTextFa, translateEn, translateFa } from "./i18n";
 import OrderCode from "./OrderCode";
 
 const API_URL = (import.meta.env.VITE_API_URL ?? "/api").replace(/\/$/, "");
@@ -150,7 +150,7 @@ const heroBackgrounds = [
 ];
 
 type StoreProduct = { id: string; name: string; detail: string; price: string; image?: string | null; className?: string; slug?: string; brand?: string; categories?: string[]; variants?: Array<{ id: string; color: string | null; size: string | null; price: number; compareAtPrice: number | null; stock: number }> };
-type ApiProduct = { id: string; slug: string; name: string; description: string | null; brand: string; image?: string | null; categories: string[]; variants: Array<{ id: string; color: string | null; size: string | null; price: number; compareAtPrice: number | null; stock: number }> };
+type ApiProduct = { id: string; slug: string; name: string; nameFa?: string | null; description: string | null; descriptionFa?: string | null; brand: string; image?: string | null; categories: string[]; variants: Array<{ id: string; color: string | null; size: string | null; price: number; compareAtPrice: number | null; stock: number }> };
 type ApiPlacement = { section: string; position: number; product: ApiProduct };
 type CartItem = StoreProduct & { quantity: number };
 type ShopPanel = "wishlist" | "cart" | null;
@@ -270,7 +270,7 @@ export default function App() {
 
   useEffect(() => {
     const controller = new AbortController();
-    const adaptProduct = (product: ApiProduct): StoreProduct => ({ id: product.id, slug: product.slug, name: product.name, detail: product.description ?? product.categories?.join(" · ") ?? "Madar Style", brand: product.brand, image: product.image, categories: product.categories ?? [], variants: product.variants ?? [], price: `$${Number(product.variants?.[0]?.price ?? 0)}` });
+    const adaptProduct = (product: ApiProduct): StoreProduct => (registerProductNameFa(product.name, product.nameFa), registerTextFa(product.description, product.descriptionFa), { id: product.id, slug: product.slug, name: product.name, detail: product.description ?? product.categories?.join(" · ") ?? "Madar Style", brand: product.brand, image: product.image, categories: product.categories ?? [], variants: product.variants ?? [], price: `$${Number(product.variants?.[0]?.price ?? 0)}` });
     const loadStorefront = () => Promise.all([
       fetch(`${API_URL}/store/home`, { signal: controller.signal, cache: "no-store" }).then((response) => { if (!response.ok) throw new Error("Home data request failed."); return response.json(); }),
       fetch(`${API_URL}/store/products?limit=100`, { signal: controller.signal, cache: "no-store" }).then((response) => { if (!response.ok) throw new Error("Catalog request failed."); return response.json(); }),

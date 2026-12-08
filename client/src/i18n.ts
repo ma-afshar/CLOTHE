@@ -6,6 +6,7 @@ const fa: Record<string, string> = {
   "Search orders, products, customers...": "جست‌وجوی سفارش، محصول یا مشتری...", "Export report": "خروجی گزارش", "Add product": "افزودن محصول", SALES: "فروش", REVENUE: "درآمد", "Sales performance": "عملکرد فروش", "Net sales": "فروش خالص", "MONTHLY GOAL": "هدف ماهانه", "Revenue target": "هدف درآمد", achieved: "محقق‌شده", Current: "فعلی", Target: "هدف", "LATEST ACTIVITY": "آخرین فعالیت", "Recent orders": "سفارش‌های اخیر", "View all orders": "مشاهده همه سفارش‌ها", "TOP PRODUCTS": "محصولات برتر", "View product analytics": "مشاهده تحلیل محصولات",
   Revenue: "درآمد", Conversion: "نرخ تبدیل", Active: "فعال", ANALYTICS: "", "Sales analytics": "تحلیل فروش", "Track revenue, orders, customers, and conversion performance.": "درآمد، سفارش‌ها، مشتریان و عملکرد نرخ تبدیل را بررسی کنید.", "last 30 days": "۳۰ روز گذشته", "7 days": "۷ روز", "30 days": "۳۰ روز", "90 days": "۹۰ روز", "this month": "این ماه", "of monthly goal": "از هدف ماهانه", INVENTORY: "موجودی", "Stock health": "وضعیت موجودی", "Live inventory": "لحظه‌ای", "Low stock": "رو به اتمام", "MADAR INSIGHT": "بینش مادر", "Live catalog connection is active": "اتصال زنده کاتالوگ فعال است", "Products, orders, inventory, and storefront placements are synchronized with PostgreSQL.": "محصولات، سفارش‌ها، موجودی و چیدمان فروشگاه با پایگاه داده همگام هستند", "Manage catalog": "مدیریت کاتالوگ",
   "Manage live store data connected to PostgreSQL.": "داده‌های فروشگاه را مدیریت کنید", "No orders found.": "سفارشی ثبت نشده است.", Search: "جست‌وجو", Cancel: "انصراف", "New product": "محصول جدید", "Product name": "نام محصول", SKU: "شناسه کالا", Stock: "موجودی", "Create product": "ساخت محصول", "New category": "دسته‌بندی جدید", "Category name": "نام دسته‌بندی", "Create category": "ساخت دسته‌بندی", "New discount": "تخفیف جدید", "Discount name": "نام تخفیف", CODE: "کد", Percentage: "درصد", "Create discount": "ساخت تخفیف",
+  ARCHIVED: "بایگانی‌شده", "Image not found.": "تصویر پیدا نشد.", "The Persian product name is required.": "نام فارسی محصول الزامی است.", "The English product name must not contain Persian letters.": "نام انگلیسی محصول نباید حروف فارسی داشته باشد.", "The Persian description must be written in Persian letters.": "توضیحات فارسی باید با حروف فارسی نوشته شود.", "The product slug cannot be changed after creation.": "نامک محصول پس از ساخت قابل تغییر نیست.", "The Persian product name must be written in Persian letters.": "نام فارسی محصول باید با حروف فارسی نوشته شود.", "This value already exists.": "این مقدار از قبل وجود دارد.", "Product image is invalid or too large.": "تصویر محصول نامعتبر یا بیش از حد بزرگ است.", DRAFT: "پیش‌نویس", Activate: "فعال‌سازی", "A product with this slug already exists.": "محصولی با این نامک از قبل وجود دارد.", "SKU already exists.": "این شناسه کالا از قبل وجود دارد.", "One or more categories are invalid.": "یک یا چند دسته‌بندی نامعتبر است.", "Product not found.": "محصول پیدا نشد.", "Product created successfully.": "محصول با موفقیت ساخته شد.", "Request failed.": "درخواست ناموفق بود.", "Action failed.": "عملیات ناموفق بود.",
   PRODUCT: "محصول", BRAND: "برند", PRICE: "قیمت", STOCK: "موجودی", "PRICE / STOCK": "قیمت / موجودی", STATUS: "وضعیت", ACTIONS: "عملیات", Actions: "عملیات", ORDER: "کد سفارش", ORDERS: "سفارش‌ها", CUSTOMER: "مشتری", TOTAL: "مجموع", PAYMENT: "پرداخت", CATEGORY: "دسته‌بندی", SLUG: "نامک", EMAIL: "ایمیل", DISCOUNT: "تخفیف", VALUE: "مقدار", SECTION: "بخش", TITLE: "عنوان", CTA: "دکمه اقدام", Archive: "بایگانی", Automatic: "خودکار", ADMIN: "مدیر", ACTIVE: "فعال", ONLINE: "آنلاین", OFFLINE: "آفلاین", INACTIVE: "غیرفعال", PENDING: "در انتظار", CONFIRMED: "تأییدشده", PROCESSING: "در حال پردازش", SHIPPED: "ارسال‌شده", DELIVERED: "تحویل‌شده", CANCELLED: "لغوشده", REFUNDED: "بازپرداخت‌شده", PAID: "پرداخت‌شده", Paid: "پرداخت‌شده",
   "Admin access": "دسترسی مدیریت", "Admin API requests are protected by a server-side session and role verification.": "درخواست‌های مدیریت با نشست سمت سرور و بررسی نقش محافظت می‌شوند", Name: "نام", Role: "نقش", Status: "وضعیت", Delete: "حذف", "Delete customer": "حذف کاربر", "Customer deleted successfully.": "مشتری با موفقیت حذف شد.", "First name and last name are required.": "نام و نام خانوادگی الزامی است.", "Customer not found.": "کاربر پیدا نشد.",
   "Mohammad Amin": "محمد امین", Afsharnia: "افشارنیا",
@@ -66,6 +67,18 @@ const productFa: Record<string, string> = {
   "Leather Watch":"ساعت چرمی", "Petite Gold Watch":"ساعت طلایی ظریف", "Chronograph Steel":"کرنوگراف استیل", "Junior Color Watch":"ساعت رنگی کودک", "Square Dial Watch":"ساعت صفحه مربعی", "Minimal Black Watch":"ساعت مشکی مینیمال", "Kids Digital Watch":"ساعت دیجیتال کودک", "Pearl Strap Watch":"ساعت بند مرواریدی", "Heritage Automatic":"ساعت اتوماتیک هریتیج", "Junior Classic Watch":"ساعت کلاسیک کودک",
   "Logo Cap":"کلاه لوگودار", "Silk Neck Scarf":"روسری ابریشمی", "Leather Belt":"کمربند چرمی", "Junior Beanie":"کلاه بافت کودک", "Pearl Drop Earrings":"گوشواره مرواریدی", "Wool Pocket Scarf":"شال پشمی", "Kids Hair Set":"ست موی کودک", "Sculpted Sunglasses":"عینک آفتابی فرم‌دار", "Classic Card Holder":"جاکارتی کلاسیک", "Junior Sunglasses":"عینک آفتابی کودک",
 };
+
+export function registerProductNameFa(name?: string | null, nameFa?: string | null) {
+  const english = name?.trim();
+  const persian = nameFa?.trim();
+  if (english && persian && /[؀-ۿ]/.test(persian)) productFa[english] = persian;
+}
+
+export function registerTextFa(english?: string | null, persian?: string | null) {
+  const source = english?.trim();
+  const target = persian?.trim();
+  if (source && target && /[؀-ۿ]/.test(target)) productFa[source] = target;
+}
 
 export function productSearchSource(value: string) {
   const search = value.trim();
@@ -134,6 +147,7 @@ function translateNode(root: Node) {
   }
   const elements = root instanceof Element ? [root, ...root.querySelectorAll("*")] : [...document.querySelectorAll("*")];
   for (const element of elements) for (const attribute of attributes) {
+    if (element.closest("[data-no-translate]")) continue;
     const value = element.getAttribute(attribute);
     if (!value) continue;
     let originals = attributeOriginals.get(element);
