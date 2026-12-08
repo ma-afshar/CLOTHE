@@ -6,7 +6,8 @@
     min-width: 0 !important;
     max-width: 100%;
   }
-  body .admin-app :is(.admin-resource-table, .admin-orders-card) :is(th, td) {
+  body:not(.admin-products-resource) .admin-app :is(.admin-resource-table, .admin-orders-card) :is(th, td),
+  body.admin-products-resource .admin-app .admin-orders-card :is(th, td) {
     width: auto !important;
     min-width: 0 !important;
     max-width: none;
@@ -35,7 +36,7 @@
   body .admin-app :is(.admin-resource-table, .admin-orders-card) :is(th, td) { padding: 10px 5px; font-size: 10px; line-height: 1.7; }
   body .admin-app :is(.admin-resource-table, .admin-orders-card) td :is(strong, small, span, b, a) { font-size: inherit; }
   body .admin-app .admin-resource-table td :is(button, select) { font-size: 10px; padding-inline: 4px; }
-  body .admin-app .admin-resource-table .resource-status { padding: 5px 3px; }
+  body .admin-app .admin-resource-table .resource-status { padding: 5px 6px; white-space: nowrap; }
 }
 
 @media (max-width: 430px) {

@@ -3119,3 +3119,50 @@ body.admin-products-resource .admin-product-compact-modal .admin-product-modal-a
   body.admin-products-resource .admin-product-compact-modal .admin-product-modal-grid { overflow: visible; }
 }
 
+/* Product status chip: real label per status, each with its own tone */
+body.admin-products-resource .admin-resource-table .resource-status.draft { background: #f6efdc; color: #8a6a1f; }
+body.admin-products-resource .admin-resource-table .resource-status.draft::before { background: #c9a13b; }
+body.admin-fa.admin-products-resource .admin-resource-table .resource-status { font-size: 10px; font-weight: 500; }
+
+/* Products table: proportional column widths, every column centred except the product name.
+   Prefixed with .admin-app so it wins over the generic responsive table rules. */
+body.admin-products-resource .admin-app .admin-resource-table > table { table-layout: fixed; width: 100%; }
+body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(1) { width: 32%; text-align: start; }
+body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(2) { width: 15%; }
+body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(3) { width: 16%; }
+body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(4) { width: 12%; }
+body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(5) { width: 12%; }
+body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(6) { width: 13%; }
+body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(n+2) { min-width: 0; text-align: center; }
+body.admin-products-resource .admin-app .admin-resource-table > table tbody td:nth-child(1) > :is(strong, small) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap !important; }
+body.admin-products-resource .admin-app .admin-resource-table > table tbody td:nth-child(5) .resource-status { margin-inline: auto; }
+
+/* Narrow screens: give the status and actions columns room, take it from the product column */
+@media (max-width: 1100px) {
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(1) { width: 26%; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(2) { width: 14%; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(3) { width: 17%; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(4) { width: 12%; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(5) { width: 16%; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(6) { width: 15%; }
+  body.admin-products-resource .admin-app .admin-resource-table .resource-status { width: auto; min-width: 0; max-width: 100%; padding-inline: 8px; }
+}
+
+/* Phones: let product names and brands wrap instead of being cut, and keep the table inside the screen */
+@media (max-width: 600px) {
+  body.admin-products-resource .admin-app .admin-resource-table > table tbody td:nth-child(1) > :is(strong, small) { white-space: normal !important; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  body.admin-products-resource .admin-app .admin-resource-table > table tbody td { white-space: normal; overflow-wrap: anywhere; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td) { padding-inline: 4px; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(1) { width: 27%; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(2) { width: 15%; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(3) { width: 17%; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(4) { width: 12%; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(5) { width: 15%; }
+  body.admin-products-resource .admin-app .admin-resource-table > table :is(th, td):nth-child(6) { width: 14%; }
+  body.admin-products-resource .admin-app .admin-product-action-buttons { flex-direction: column; gap: 4px; }
+}
+
+@media (max-width: 600px) {
+  body.admin-products-resource .admin-app .admin-resource-table > table thead th { font-size: 9px; letter-spacing: 0; padding-inline: 2px; overflow: hidden; text-overflow: ellipsis; }
+  body.admin-fa.admin-products-resource .admin-app .admin-resource-table > table thead th { font-size: 10px; }
+}
