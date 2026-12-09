@@ -2,6 +2,7 @@ import { Elysia, t } from "elysia";
 import { prisma } from "../db/prisma";
 import { authenticatedUser, isAdmin } from "../auth";
 import { rankTopProducts } from "../top-products";
+import { allowedNextStatuses, canTransition, statusEffects } from "../order-status";
 import { HomepagePlacementSection, InventoryMovementType, OrderStatus, PaymentStatus, ProductStatus, ShipmentStatus, UserRole } from "../generated/prisma/enums";
 
 const MAX_HOMEPAGE_IMAGE_CHARS = 3_500_000;
@@ -218,19 +219,45 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
   .get("/orders", async ({ query }) => {
     const { page, limit, skip } = pagination(query.page, query.limit ?? "10");
     const search = query.search?.trim();
+    const insensitive = "insensitive" as const;
     const where = {
       ...(query.status ? { status: query.status } : {}),
-      ...(search ? { OR: [{ number: { contains: search, mode: "insensitive" as const } }, { email: { contains: search, mode: "insensitive" as const } }, { user: { is: { OR: [{ firstName: { contains: search, mode: "insensitive" as const } }, { lastName: { contains: search, mode: "insensitive" as const } }, { firstNameFa: { contains: search, mode: "insensitive" as const } }, { lastNameFa: { contains: search, mode: "insensitive" as const } }] } } }] } : {}),
+      ...(query.paymentStatus ? { paymentStatus: query.paymentStatus } : {}),
+      ...(search ? { OR: [
+        { number: { contains: search, mode: insensitive } },
+        { email: { contains: search, mode: insensitive } },
+        { user: { is: { OR: [{ firstName: { contains: search, mode: insensitive } }, { lastName: { contains: search, mode: insensitive } }, { firstNameFa: { contains: search, mode: insensitive } }, { lastNameFa: { contains: search, mode: insensitive } }] } } },
+        { items: { some: { OR: [{ productName: { contains: search, mode: insensitive } }, { sku: { contains: search, mode: insensitive } }, { product: { is: { nameFa: { contains: search, mode: insensitive } } } }] } } },
+      ] } : {}),
     };
     const [items, total] = await Promise.all([
-      prisma.order.findMany({ where, skip, take: limit, orderBy: { placedAt: "desc" }, include: { user: { select: publicUserSelect }, items: true, payments: true, shipment: true } }),
+      prisma.order.findMany({ where, skip, take: limit, orderBy: { placedAt: "desc" }, include: { user: { select: publicUserSelect }, items: { include: { product: { select: { nameFa: true } } } }, payments: true, shipment: true } }),
       prisma.order.count({ where }),
     ]);
     return { items, pagination: { page, limit, total, pages: Math.ceil(total / limit) } };
-  }, { query: t.Object({ page: t.Optional(t.String()), limit: t.Optional(t.String()), status: t.Optional(t.Enum(OrderStatus)), search: t.Optional(t.String()) }) })
+  }, { query: t.Object({ page: t.Optional(t.String()), limit: t.Optional(t.String()), status: t.Optional(t.Enum(OrderStatus)), paymentStatus: t.Optional(t.Enum(PaymentStatus)), search: t.Optional(t.String()) }) })
   .patch("/orders/:id/status", async ({ params, body, set }) => {
-    if (!await prisma.order.findUnique({ where: { id: params.id } })) { set.status = 404; return { error: "Order not found." }; }
-    return prisma.order.update({ where: { id: params.id }, data: { status: body.status } });
+    const order = await prisma.order.findUnique({ where: { id: params.id }, include: { items: true } });
+    if (!order) { set.status = 404; return { error: "Order not found." }; }
+    if (!canTransition(order.status, body.status)) {
+      set.status = 409;
+      return { error: "This order status change is not allowed.", allowed: allowedNextStatuses(order.status) };
+    }
+    const effects = statusEffects(order.status, body.status, order.paymentStatus);
+    return prisma.$transaction(async (tx) => {
+      // The status check is repeated inside the update so two admins cannot apply the same change twice.
+      const moved = await tx.order.updateMany({ where: { id: order.id, status: order.status }, data: { status: body.status, ...(effects.paymentStatus ? { paymentStatus: effects.paymentStatus } : {}) } });
+      if (!moved.count) { set.status = 409; return { error: "The order was changed by someone else. Reload and try again." }; }
+      if (effects.paymentStatus) await tx.payment.updateMany({ where: { orderId: order.id }, data: { status: effects.paymentStatus } });
+      if (effects.restoreStock) {
+        for (const item of order.items) {
+          if (!item.variantId) continue;
+          const variant = await tx.productVariant.update({ where: { id: item.variantId }, data: { stock: { increment: item.quantity } } });
+          await tx.inventoryMovement.create({ data: { variantId: item.variantId, type: InventoryMovementType.RETURN, quantity: item.quantity, balance: variant.stock, reference: order.number, note: `Order ${order.number} ${body.status.toLowerCase()}` } });
+        }
+      }
+      return tx.order.findUnique({ where: { id: order.id }, include: { user: { select: publicUserSelect }, items: true, payments: true, shipment: true } });
+    });
   }, { body: t.Object({ status: t.Enum(OrderStatus) }) })
   .delete("/orders/:id", async ({ params, set }) => {
     // Order items, payments and shipment are removed by the schema's cascading relations.
@@ -469,11 +496,22 @@ export const adminRoutes = new Elysia({ prefix: "/api/admin" })
     return prisma.review.update({ where: { id: params.id }, data: { isPublished: body.isPublished } });
   }, { body: t.Object({ isPublished: t.Boolean() }) })
   .get("/orders/:id", async ({ params, set }) => {
-    const item = await prisma.order.findUnique({ where: { id: params.id }, include: { user: { select: publicUserSelect }, items: true, payments: true, shipment: true } });
+    const item = await prisma.order.findUnique({ where: { id: params.id }, include: { user: { select: publicUserSelect }, items: { include: { product: { select: { nameFa: true } } } }, payments: true, shipment: true } });
     if (!item) { set.status = 404; return { error: "Order not found." }; }
     return item;
   })
   .put("/orders/:id/shipment", async ({ params, body, set }) => {
+    const order = await prisma.order.findUnique({ where: { id: params.id } });
+    if (!order) { set.status = 404; return { error: "Order not found." }; }
+    const trackingUrl = body.trackingUrl?.trim() || null;
+    if (trackingUrl && !/^https?:\/\/[^\s]+$/.test(trackingUrl)) { set.status = 422; return { error: "The tracking link must start with http:// or https://." }; }
+    const trackingNumber = body.trackingNumber?.trim() || null;
+    if (trackingNumber && await prisma.shipment.findFirst({ where: { trackingNumber, orderId: { not: params.id } } })) { set.status = 409; return { error: "This tracking number is already used by another order." }; }
+    const now = new Date();
+    const data = { status: body.status, carrier: body.carrier?.trim() || null, trackingNumber, trackingUrl, ...(body.status === ShipmentStatus.SHIPPED || body.status === ShipmentStatus.IN_TRANSIT ? { shippedAt: now } : {}), ...(body.status === ShipmentStatus.DELIVERED ? { deliveredAt: now } : {}) };
+    return prisma.shipment.upsert({ where: { orderId: params.id }, update: data, create: { orderId: params.id, ...data } });
+  }, { body: t.Object({ status: t.Enum(ShipmentStatus), carrier: t.Optional(t.Nullable(t.String({ maxLength: 80 }))), trackingNumber: t.Optional(t.Nullable(t.String({ maxLength: 80 }))), trackingUrl: t.Optional(t.Nullable(t.String({ maxLength: 500 }))) }) })
+  .patch("/orders/:id/note", async ({ params, body, set }) => {
     if (!await prisma.order.findUnique({ where: { id: params.id } })) { set.status = 404; return { error: "Order not found." }; }
-    return prisma.shipment.upsert({ where: { orderId: params.id }, update: body, create: { orderId: params.id, ...body } });
-  }, { body: t.Object({ status: t.Enum(ShipmentStatus), carrier: t.Optional(t.Nullable(t.String())), trackingNumber: t.Optional(t.Nullable(t.String())), trackingUrl: t.Optional(t.Nullable(t.String())) }) });
+    return prisma.order.update({ where: { id: params.id }, data: { internalNote: body.internalNote.trim() || null }, select: { id: true, internalNote: true } });
+  }, { body: t.Object({ internalNote: t.String({ maxLength: 1000 }) }) });

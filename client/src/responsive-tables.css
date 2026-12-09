@@ -6,8 +6,8 @@
     min-width: 0 !important;
     max-width: 100%;
   }
-  body:not(.admin-products-resource) .admin-app :is(.admin-resource-table, .admin-orders-card) :is(th, td),
-  body.admin-products-resource .admin-app .admin-orders-card :is(th, td) {
+  body:not(.admin-products-resource):not(.admin-orders-resource) .admin-app :is(.admin-resource-table, .admin-orders-card) :is(th, td),
+  body:is(.admin-products-resource, .admin-orders-resource) .admin-app .admin-orders-card :is(th, td) {
     width: auto !important;
     min-width: 0 !important;
     max-width: none;

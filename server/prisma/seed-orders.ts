@@ -1,5 +1,6 @@
 import { prisma } from "../src/db/prisma";
 import { InventoryMovementType, OrderStatus, PaymentStatus } from "../src/generated/prisma/enums";
+import { buildShippingAddress } from "../src/iran-addresses";
 
 /**
  * Rebuilds ALL demo orders so the admin dashboard / analytics charts have realistic, internally consistent data:
@@ -26,6 +27,7 @@ type BaseStock = Map<string, number>;
 export async function seedOrders(baseStockByVariant?: BaseStock) {
   const rand = mulberry32(20260907);
   const pick = <T,>(items: T[]) => items[Math.floor(rand() * items.length)];
+  const ordersPerCustomer = new Map<string, number>();
 
   const customers = await prisma.user.findMany({ where: { role: "CUSTOMER", isActive: true }, orderBy: { email: "asc" } });
   if (!customers.length) throw new Error("No active customers found – run the main seed first.");
@@ -105,6 +107,8 @@ export async function seedOrders(baseStockByVariant?: BaseStock) {
 
       const total = Math.round(lines.reduce((sum, line) => sum + Number(line.variant.price) * line.quantity, 0) * 100) / 100;
       const customer = pick(customers);
+      const customerOrderIndex = ordersPerCustomer.get(customer.id) ?? 0;
+      ordersPerCustomer.set(customer.id, customerOrderIndex + 1);
       let number = "";
       do { number = `MS-${placedAt.getTime().toString(36).toUpperCase()}-${Math.floor(rand() * 65536).toString(16).toUpperCase().padStart(4, "0")}`; } while (usedNumbers.has(number));
       usedNumbers.add(number);
@@ -112,7 +116,7 @@ export async function seedOrders(baseStockByVariant?: BaseStock) {
       orders.push({
         number, userId: customer.id, email: customer.email, status, paymentStatus, currency: "USD",
         subtotal: total, grandTotal: total, placedAt,
-        shippingAddress: { country: "Iran", city: "Tehran", postalCode: "0000000000", line1: "Sample address" },
+        shippingAddress: buildShippingAddress(customer, customers.indexOf(customer), customerOrderIndex),
         items: { create: lines.map((line) => ({ productId: line.variant.product.id, variantId: line.variant.id, productName: line.variant.product.name, variantName: line.variant.title, sku: line.variant.sku, quantity: line.quantity, unitPrice: line.variant.price, total: Math.round(Number(line.variant.price) * line.quantity * 100) / 100 })) },
         payments: { create: { provider: "demo", providerRef: `PAY-${number}`, status: paymentStatus, amount: total, paidAt: paymentStatus === PaymentStatus.PAID || paymentStatus === PaymentStatus.REFUNDED ? placedAt : null } },
       });
